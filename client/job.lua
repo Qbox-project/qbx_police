@@ -17,7 +17,7 @@ local function openFingerprintUi()
     SetNuiFocus(true, true)
 end
 
-local function doCarDamage(currentVehicle, veh)
+local function doCarDamage(currentVehicle, veh, hasSavedDamage)
     local smash = false
     local damageOutside = false
     local popTires = false
@@ -33,6 +33,11 @@ local function doCarDamage(currentVehicle, veh)
 
     Wait(100)
     SetVehicleEngineHealth(currentVehicle, engine)
+
+    if hasSavedDamage then
+        SetVehicleBodyHealth(currentVehicle, body)
+        return
+    end
 
     if smash then
         for i = 0, 4 do
@@ -76,7 +81,7 @@ local function takeOutImpound(vehicle)
     end
 
     SetVehicleFuelLevel(veh, vehicle.fuel)
-    doCarDamage(veh, vehicle)
+    doCarDamage(veh, vehicle, properties and properties.windows and properties.doors and properties.tyres)
     TriggerServerEvent('police:server:TakeOutImpound', vehicle.plate, currentGarage)
     SetVehicleEngineOn(veh, true, true, false)
 end
@@ -347,6 +352,13 @@ RegisterNetEvent('police:client:ImpoundVehicle', function(fullImpound, price)
 
     if cache.vehicle or #(GetEntityCoords(cache.ped) - GetEntityCoords(vehicle)) > 5.0 then return end
 
+    local properties = lib.getVehicleProperties(vehicle)
+    local damage = {
+        windows = properties.windows,
+        doors = properties.doors,
+        tyres = properties.tyres
+    }
+
     if lib.progressCircle({
         duration = 5000,
         position = 'bottom',
@@ -381,7 +393,7 @@ RegisterNetEvent('police:client:ImpoundVehicle', function(fullImpound, price)
     })
     then
         local plate = qbx.getVehiclePlate(vehicle)
-        TriggerServerEvent('police:server:Impound', plate, fullImpound, price, bodyDamage, engineDamage, totalFuel, NetworkGetNetworkIdFromEntity(vehicle))
+        TriggerServerEvent('police:server:Impound', plate, fullImpound, price, bodyDamage, engineDamage, totalFuel, NetworkGetNetworkIdFromEntity(vehicle), damage)
         exports.qbx_core:Notify(locale('success.impounded'), 'success')
     else
         exports.qbx_core:Notify(locale('error.canceled'), 'error')

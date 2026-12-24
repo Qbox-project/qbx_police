@@ -14,10 +14,38 @@ function Unimpound(plate)
     MySQL.update('UPDATE player_vehicles SET state = 0 WHERE plate = ?', {plate})
 end
 
-function ImpoundWithPrice(price, body, engine, fuel, plate)
-    MySQL.query('UPDATE player_vehicles SET state = 0, depotprice = ?, body = ?, engine = ?, fuel = ? WHERE plate = ?', {price, body, engine, fuel, plate})
+---@param plate string
+---@param damage table ox_lib vehicle properties describing the damage
+---@return string? mods the saved properties with only the damage replaced
+local function mergeDamage(plate, damage)
+    local mods = MySQL.scalar.await('SELECT mods FROM player_vehicles WHERE plate = ?', {plate})
+    local properties = json.decode(mods)
+    if not properties then return mods end
+
+    for key, value in pairs(damage) do
+        properties[key] = value
+    end
+
+    return json.encode(properties)
 end
 
-function ImpoundForever(body, engine, fuel, plate)
-    MySQL.query('UPDATE player_vehicles SET state = 2, body = ?, engine = ?, fuel = ? WHERE plate = ?', {body, engine, fuel, plate})
+function ImpoundWithPrice(price, body, engine, fuel, plate, damage)
+    MySQL.query('UPDATE player_vehicles SET state = 0, depotprice = @price, body = @body, engine = @engine, fuel = @fuel, mods = @mods WHERE plate = @plate', {
+        price = price,
+        body = body,
+        engine = engine,
+        fuel = fuel,
+        mods = mergeDamage(plate, damage),
+        plate = plate
+    })
+end
+
+function ImpoundForever(body, engine, fuel, plate, damage)
+    MySQL.query('UPDATE player_vehicles SET state = 2, body = @body, engine = @engine, fuel = @fuel, mods = @mods WHERE plate = @plate', {
+        body = body,
+        engine = engine,
+        fuel = fuel,
+        mods = mergeDamage(plate, damage),
+        plate = plate
+    })
 end

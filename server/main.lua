@@ -409,7 +409,37 @@ RegisterNetEvent('police:server:RobPlayer', function(targetSrc)
     exports.qbx_core:Notify(player.PlayerData.source, locale('info.stolen_money', money), 'inform')
 end)
 
-RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, body, engine, fuel, netId)
+---@param indexes any
+---@param maxIndex integer
+---@return integer[]?
+local function sanitizeDamagedParts(indexes, maxIndex)
+    if type(indexes) ~= 'table' then return end
+    local parts, seen = {}, {}
+    for i = 1, maxIndex + 1 do
+        local index = math.tointeger(indexes[i])
+        if index and index >= 0 and index <= maxIndex and not seen[index] then
+            seen[index] = true
+            parts[#parts + 1] = index
+        end
+    end
+    return parts
+end
+
+---@param tyres any
+---@return table<string, 1 | 2 | 3>?
+local function sanitizeDamagedTyres(tyres)
+    if type(tyres) ~= 'table' then return end
+    local damagedTyres = {}
+    for i = 0, 7 do
+        local state = math.tointeger(tyres[i])
+        if state and state >= 1 and state <= 3 then
+            damagedTyres[tostring(i)] = state
+        end
+    end
+    return damagedTyres
+end
+
+RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, body, engine, fuel, netId, damage)
     local src = source
     local player = exports.qbx_core:GetPlayer(src)
     if not player or not IsLeoAndOnDuty(player) then return end
@@ -424,11 +454,23 @@ RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, bo
     if price < 0 or not body or not engine or not fuel then return end
 
     if IsVehicleOwned(plate) then
+        damage = type(damage) == 'table' and damage or {}
+        local vehicleDamage = {
+            bodyHealth = lib.math.clamp(body, 150, 1000),
+            -- a lower engine health would make the vehicle stall or burn as soon as it is retrieved
+            engineHealth = lib.math.clamp(engine, 200, 1000),
+            tankHealth = lib.math.clamp(GetVehiclePetrolTankHealth(vehicle), 0, 1000),
+            fuelLevel = lib.math.clamp(fuel, 0, 100),
+            windows = sanitizeDamagedParts(damage.windows, 7),
+            doors = sanitizeDamagedParts(damage.doors, 5),
+            tyres = sanitizeDamagedTyres(damage.tyres)
+        }
+
         if not fullImpound then
-            ImpoundWithPrice(price, body, engine, fuel, plate)
+            ImpoundWithPrice(price, body, engine, fuel, plate, vehicleDamage)
             exports.qbx_core:Notify(src, locale('info.vehicle_taken_depot', price), 'inform')
         else
-            ImpoundForever(body, engine, fuel, plate)
+            ImpoundForever(body, engine, fuel, plate, vehicleDamage)
             exports.qbx_core:Notify(src, locale('info.vehicle_seized'), 'inform')
         end
     end
