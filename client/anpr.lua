@@ -5,12 +5,20 @@ if not config.enableRadars then return end
 
 local speedCams = {}
 
+local function playCameraSound()
+    if GetResourceState('interact-sound') == 'started' then
+        TriggerServerEvent('InteractSound_SV:PlayOnSource', 'speedcamera', 0.25)
+    else
+        PlaySoundFrontend(-1, 'Camera_Shoot', 'Phone_Soundset_Franklin', true)
+    end
+end
+
 local function speedRange(speed)
     speed = math.ceil(speed)
     for i = 1, #sharedConfig.speedFines do
         if speed < sharedConfig.speedFines[i].maxSpeed then
             TriggerServerEvent('police:server:Radar', i)
-            TriggerServerEvent('InteractSound_SV:PlayOnSource', 'speedcamera', 0.25)
+            playCameraSound()
             break
         end
     end
