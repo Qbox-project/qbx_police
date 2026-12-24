@@ -2,6 +2,11 @@ local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local isEscorting = false
 local cuffType = 1
+local cuffAudioBank = 'MICHAEL_EVENT_AMANDA_1'
+local cuffSounds = {
+    Cuff = 'SCRIPT_MICHAEL_EVENT_AMANDA_1_AMANDA_REMOVE_CUFF_01',
+    Uncuff = 'SCRIPT_MICHAEL_EVENT_AMANDA_1_AMANDA_REMOVE_CUFF_02',
+}
 
 exports('IsHandcuffed', function()
     return QBX.PlayerData.metadata.ishandcuffed
@@ -11,13 +16,28 @@ local function isTargetDead(playerId)
     return lib.callback.await('police:server:isPlayerDead', false, playerId)
 end
 
+---@param name 'Cuff' | 'Uncuff'
+local function playCuffSound(name)
+    if GetResourceState('interact-sound') == 'started' then
+        TriggerServerEvent('InteractSound_SV:PlayOnSource', name, 0.2)
+        return
+    end
+
+    CreateThread(function()
+        if pcall(lib.requestAudioBank, cuffAudioBank, 2000) then
+            PlaySoundFromEntity(-1, cuffSounds[name], cache.ped, nil, false, 0)
+        end
+        ReleaseNamedScriptAudioBank(cuffAudioBank)
+    end)
+end
+
 local function handCuffAnimation()
-    TriggerServerEvent('InteractSound_SV:PlayOnSource', QBX.PlayerData.metadata.ishandcuffed and 'Cuff' or 'Uncuff', 0.2)
+    playCuffSound(QBX.PlayerData.metadata.ishandcuffed and 'Cuff' or 'Uncuff')
 
     lib.requestAnimDict('mp_arrest_paired')
     Wait(100)
     TaskPlayAnim(cache.ped, 'mp_arrest_paired', 'cop_p2_back_right', 3.0, 3.0, -1, 48, 0, false, false, false)
-    TriggerServerEvent('InteractSound_SV:PlayOnSource', 'Cuff', 0.2)
+    playCuffSound('Cuff')
     Wait(3500)
     TaskPlayAnim(cache.ped, 'mp_arrest_paired', 'exit', 3.0, 3.0, -1, 48, 0, false, false, false)
     RemoveAnimDict('mp_arrest_paired')
@@ -26,7 +46,7 @@ end
 local function getCuffedAnimation(playerId)
     local cuffer = GetPlayerPed(GetPlayerFromServerId(playerId))
     local heading = GetEntityHeading(cuffer)
-    TriggerServerEvent('InteractSound_SV:PlayOnSource', 'Cuff', 0.2)
+    playCuffSound('Cuff')
     lib.requestAnimDict('mp_arrest_paired')
     local offset = GetOffsetFromEntityInWorldCoords(cuffer, 0.0, 0.45, 0.0)
     SetEntityCoords(cache.ped, offset.x, offset.y, offset.z, true, false, false, false)
@@ -361,7 +381,7 @@ RegisterNetEvent('police:client:GetCuffed', function(playerId, isSoftcuff)
         DetachEntity(cache.ped, true, false)
         TriggerServerEvent('police:server:SetHandcuffStatus', false)
         ClearPedTasksImmediately(cache.ped)
-        TriggerServerEvent('InteractSound_SV:PlayOnSource', 'Uncuff', 0.2)
+        playCuffSound('Uncuff')
         exports.qbx_core:Notify(locale('success.uncuffed'), 'success')
     end
 end)
