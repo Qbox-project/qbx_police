@@ -68,7 +68,7 @@ local function takeOutImpound(vehicle)
         if NetworkDoesEntityExistWithNetworkId(netId) then
             return NetToVeh(netId)
         end
-    end)
+    end, nil, sharedConfig.timeout)
 
     local properties = json.decode(vehicle.mods)
     if properties then
