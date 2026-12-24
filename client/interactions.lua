@@ -77,7 +77,11 @@ end
 
 local function handcuffedEscorted()
     local sleep = 1000
-    local anim = { { dict = 'mp_arresting', anim = 'idle' }, { dict = 'mp_arrest_paired', anim = 'crook_p2_back_right' } }
+    local anim = {
+        { dict = 'mp_arresting', anim = 'idle' },
+        { dict = 'mp_arrest_paired', anim = 'crook_p2_back_right' },
+        { dict = 'fin_ext_p1-7', anim = 'cs_devin_dual-7' }, -- lying in a trunk, see qbx_radialmenu
+    }
 
     if not LocalPlayer.state.isLoggedIn then return sleep end
     if IsEscorted then
