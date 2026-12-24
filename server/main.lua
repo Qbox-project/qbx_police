@@ -101,7 +101,9 @@ lib.callback.register('police:GetPlayerStatus', function(_, targetSrc)
     return statList
 end)
 
-lib.callback.register('police:GetImpoundedVehicles', function()
+lib.callback.register('police:GetImpoundedVehicles', function(source)
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not IsLeoAndOnDuty(player) then return end
     return FetchImpoundedVehicles()
 end)
 
@@ -197,6 +199,8 @@ end)
 RegisterNetEvent('police:server:TakeOutImpound', function(plate, garage)
     local src = tonumber(source)
     if not src then return end
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player or not IsLeoAndOnDuty(player) or type(plate) ~= 'string' then return end
     local playerCoords = GetEntityCoords(GetPlayerPed(src))
     if #(playerCoords - sharedConfig.locations.impound[garage]) > 10.0 then return end
 
