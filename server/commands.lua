@@ -40,11 +40,11 @@ lib.addCommand('grantlicense', {
     local player = exports.qbx_core:GetPlayer(source)
 
     if not checkLeoAndOnDuty(player, config.licenseRank) then
-        return exports.qbx_core:Notify(source, locale('error.error_rank_license'), 'error')
+        return exports.qbx_core:Notify(source, locale('error.rank_license'), 'error')
     end
 
     if not config.validLicenses[args.license] then
-        return exports.qbx_core:Notify(source, locale('info.license_type'), 'error')
+        return exports.qbx_core:Notify(source, locale('error.error_license_type'), 'error')
     end
 
     local searchedPlayer = exports.qbx_core:GetPlayer(args.id)
