@@ -70,7 +70,11 @@ local function takeOutImpound(vehicle)
         end
     end)
 
-    lib.setVehicleProperties(veh, json.decode(vehicle.mods))
+    local properties = json.decode(vehicle.mods)
+    if properties then
+        lib.setVehicleProperties(veh, properties)
+    end
+
     SetVehicleFuelLevel(veh, vehicle.fuel)
     doCarDamage(veh, vehicle)
     TriggerServerEvent('police:server:TakeOutImpound', vehicle.plate, currentGarage)
