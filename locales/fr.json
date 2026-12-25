@@ -57,7 +57,7 @@
         "fine_sent": "Vous avez donné une amende à %s de $%d"
     },
     "info": {
-        "mr": "Mr.",
+        "mr": "M.",
         "mrs": "Mme.",
         "impound_price": "Prix que la personne doit payé pour sortir le véhicule de fourrière (Peut être 0)",
         "plate_number": "Numéro de plaque",
@@ -101,7 +101,7 @@
         "current_evidence": "%s | Tirroir %s",
         "on_duty": "[E] - Prendre son service",
         "off_duty": "[E] - Quitter son service",
-        "onoff_duty": "On/Off Service",
+        "onoff_duty": "Prise/Fin de service",
         "stash": "Coffre %s",
         "delete_spike": "[E] Prendre la Herse",
         "close_camera": "Fermer la caméra",

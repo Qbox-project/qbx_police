@@ -57,8 +57,8 @@
         "fine_sent": "Du hast %s ein Bußgeld von $%d ausgestellt"
     },
     "info": {
-        "mr": "Mr.",
-        "mrs": "Mrs.",
+        "mr": "Herr",
+        "mrs": "Frau",
         "impound_price": "Preis um das Fahrzeug auszulösen (kann 0 sein)",
         "plate_number": "Kennzeichen",
         "flag_reason": "Grund für Markierung",

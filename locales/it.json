@@ -97,7 +97,7 @@
         "amount": "Quantità",
         "vehicle_info": "Motore: %s % | Carburante: %s %",
         "evidence_stash": "Magazzino Prove | %s",
-        "slot": "Slot no. (1,2,3)",
+        "slot": "Slot n. (1,2,3)",
         "current_evidence": "%s | Cassetto %s",
         "on_duty": "[E] - Vai in servizio",
         "off_duty": "[E] - Vai fuori servizio",
