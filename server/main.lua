@@ -55,6 +55,12 @@ local function isTargetTooFar(src, targetSrc, maxDistance)
     end
 end
 
+---@param value any
+---@return boolean
+local function isFiniteNumber(value)
+    return type(value) == 'number' and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 ---@param amount any
 ---@return boolean
 local function isPositiveInteger(amount)
@@ -835,7 +841,7 @@ RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, bo
 
     price = tonumber(price) or 0
     body, engine, fuel = tonumber(body), tonumber(engine), tonumber(fuel)
-    if price < 0 or not body or not engine or not fuel then return end
+    if price < 0 or not isFiniteNumber(price) or not isFiniteNumber(body) or not isFiniteNumber(engine) or not isFiniteNumber(fuel) then return end
 
     if IsVehicleOwned(plate) then
         damage = type(damage) == 'table' and damage or {}
