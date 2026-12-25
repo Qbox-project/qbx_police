@@ -13,6 +13,7 @@
     "vehicle_cuff": "You can't cuff someone in a vehicle",
     "no_cuff": "You don't have handcuffs on you",
     "no_impound": "There are no impounded vehicles",
+    "vehicle_unavailable": "This vehicle can't be taken out right now",
     "no_spikestripe": "Cannot place anymore spike strips",
     "error_license_type": "Invalid license type",
     "rank_license": "You are not a high enough rank to grant a license",

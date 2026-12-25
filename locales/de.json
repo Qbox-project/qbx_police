@@ -12,6 +12,7 @@
         "vehicle_cuff": "Du kannst niemanden im Fahrzeug die Handschellen anlegen",
         "no_cuff": "Du hast keine Handschellen bei dir",
         "no_impound": "Keine beschlagnahmten Fahrzeuge",
+        "vehicle_unavailable": "Dieses Fahrzeug kann gerade nicht herausgeholt werden",
         "no_spikestripe": "Mehr Nagelbänder auswerfen nicht möglich",
         "error_license_type": "Falscher Lizenztyp",
         "rank_license": "Du hast nicht die erforderliche Rangstufe, um eine Lizenz zu vergeben",

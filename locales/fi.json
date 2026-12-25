@@ -12,6 +12,7 @@
         "vehicle_cuff": "Et voi raudoittaa jotakuta ajoneuvossa",
         "no_cuff": "Sinulla ei ole käsirautoja",
         "no_impound": "Takavarikoituja ajoneuvoja ei ole",
+        "vehicle_unavailable": "Tätä ajoneuvoa ei voi ottaa ulos juuri nyt",
         "no_spikestripe": "Ei voi enää sijoittaa piikkimattoja",
         "error_license_type": "Virheellinen lisenssi tyyppi",
         "rank_license": "Et ole tarpeeksi korkea arvo lisenssin myöntämiseen",

@@ -13,6 +13,7 @@
         "vehicle_cuff": "Du kan ikke lægge nogen i håndjern i et køretøj",
         "no_cuff": "Du har ikke håndjern på dig",
         "no_impound": "Der er ingen beslaglagte køretøjer",
+        "vehicle_unavailable": "Dette køretøj kan ikke hentes ud lige nu",
         "no_spikestripe": "Kan ikke placere flere sømmåtter",
         "error_license_type": "Ugyldig licenstype",
         "rank_license": "Du er ikke af høj nok rang til at give en licens",

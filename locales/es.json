@@ -12,6 +12,7 @@
         "vehicle_cuff": "No puedes esposar a alguien en un vehículo",
         "no_cuff": "No tienes esposas",
         "no_impound": "No hay vehículos confiscados",
+        "vehicle_unavailable": "Este vehículo no se puede sacar ahora mismo",
         "no_spikestripe": "No pudes poner mas pinchos",
         "error_license_type": "Tipo de licencia no válido",
         "rank_license": "No es un rango lo suficientemente alto como para otorgar una licencia",

@@ -1,4 +1,5 @@
 local sharedConfig = require 'config.shared'
+local loaded, clientConfig = pcall(require, 'config.client')
 local playerStatus = {}
 local casings = {}
 local bloodDrops = {}
@@ -6,6 +7,11 @@ local fingerDrops = {}
 local updatingCops = false
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
+
+if not loaded then
+    lib.print.error(('config/client.lua does not load on the server, so police vehicles stay locked: %s'):format(clientConfig))
+    clientConfig = {}
+end
 
 ---@param player Player
 ---@param minGrade? integer
@@ -107,7 +113,58 @@ lib.callback.register('police:GetImpoundedVehicles', function(source)
     return FetchImpoundedVehicles()
 end)
 
+---@param src number
+---@param coords vector3 | vector4
+---@param locations? (vector3 | vector4)[]
+---@return boolean
+local function isAtLocation(src, coords, locations)
+    local playerCoords = GetEntityCoords(GetPlayerPed(src))
+    for _, location in pairs(locations or {}) do
+        if #(playerCoords - location.xyz) <= 10.0 and #(coords.xyz - location.xyz) <= 10.0 then return true end
+    end
+    return false
+end
+
+---@param player Player
+---@param model any
+---@param coords vector3 | vector4
+---@return boolean
+local function canTakeOutVehicle(player, model, coords)
+    if type(model) ~= 'string' and type(model) ~= 'number' then return false end
+
+    local src = player.PlayerData.source
+    local locations = sharedConfig.locations
+    if model == clientConfig.policeHelicopter and isAtLocation(src, coords, locations.helicopter) then return true end
+
+    local authorizedVehicles = clientConfig.authorizedVehicles?[player.PlayerData.job.grade.level]
+    return (authorizedVehicles?[model] or clientConfig.whitelistedVehicles?[model]) ~= nil
+        and isAtLocation(src, coords, locations.vehicle)
+end
+
+---@param plate any
+---@return string? plate nil if the plate can't be given to a police vehicle
+local function getFreePlate(plate)
+    if type(plate) ~= 'string' or plate:find('%c') then return end
+    plate = qbx.string.trim(plate):sub(1, 8)
+    return not IsVehicleOwned(plate) and plate or nil
+end
+
 lib.callback.register('qbx_policejob:server:spawnVehicle', function(source, model, coords, plate, giveKeys, vehId)
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not IsLeoAndOnDuty(player) then return end
+    if type(coords) ~= 'vector3' and type(coords) ~= 'vector4' then return end
+
+    if vehId then
+        if type(vehId) ~= 'number' or not isAtLocation(source, coords, sharedConfig.locations.impound) then return end
+        local vehicle = FetchImpoundedVehicle(vehId)
+        if not vehicle then return end
+        model, plate = vehicle.vehicle, vehicle.plate
+    else
+        if not canTakeOutVehicle(player, model, coords) then return end
+        plate = getFreePlate(plate)
+        if not plate then return end
+    end
+
     local netId, veh = qbx.spawnVehicle({
         model = model,
         spawnSource = coords,

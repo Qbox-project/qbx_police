@@ -12,6 +12,7 @@
         "vehicle_cuff": "Non puoi arrestare qualcuno in un veicolo",
         "no_cuff": "Non hai le manette con te",
         "no_impound": "Non ci sono veicoli sequestrati",
+        "vehicle_unavailable": "Questo veicolo non può essere ritirato in questo momento",
         "no_spikestripe": "Non puoi piazzare più strisce chiodate",
         "error_license_type": "Tipo di licenza non valida",
         "rank_license": "Non sei abbastanza alto in grado per dare una licenza",

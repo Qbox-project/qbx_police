@@ -12,6 +12,7 @@
         "vehicle_cuff": "Vous ne pouvez pas menotter quelqu'un qui est dans un véhicule.",
         "no_cuff": "Vous n'avez pas de menottes.",
         "no_impound": "Il n'y a pas de véhicule en fourrière.",
+        "vehicle_unavailable": "Ce véhicule ne peut pas être sorti pour le moment.",
         "no_spikestripe": "Impossible de placer plus de herses.",
         "error_license_type": "Type de Permis invalide.",
         "rank_license": "Vous n'êtes pas suffisament haut-gradé pour donner un Permis.",

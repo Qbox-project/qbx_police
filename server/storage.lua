@@ -10,6 +10,12 @@ function FetchImpoundedVehicles()
     end
 end
 
+---@param id integer
+---@return { vehicle: string, plate: string }?
+function FetchImpoundedVehicle(id)
+    return MySQL.single.await('SELECT vehicle, plate FROM player_vehicles WHERE id = ? AND state = 2', {id})
+end
+
 function Unimpound(plate)
     MySQL.update('UPDATE player_vehicles SET state = 0 WHERE plate = ?', {plate})
 end

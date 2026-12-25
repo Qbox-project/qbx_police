@@ -13,6 +13,7 @@
         "vehicle_cuff": "Birini araçta kelepçeleyemezsiniz",
         "no_cuff": "Üzerinizde kelepçe yok",
         "no_impound": "El konulan araç yok",
+        "vehicle_unavailable": "Bu araç şu anda çıkarılamaz",
         "no_spikestripe": "Daha fazla diken şeridi yerleştirilemez",
         "error_license_type": "Geçersiz lisans türü",
         "rank_license": "Lisans verebilmek için yeterince yüksek rütbede değilsiniz",

@@ -12,6 +12,7 @@
         "vehicle_cuff": "Nu poti pune catusele unei persoane in vehicul",
         "no_cuff": "Nu ai catuse disponibile la tine",
         "no_impound": "Nu exista niciun vehicul confiscat",
+        "vehicle_unavailable": "Acest vehicul nu poate fi scos acum",
         "no_spikestripe": "Nu mai poti pune tepuse pentru cauciucuri",
         "error_license_type": "Tip de permis invalid",
         "rank_license": "Nu ai grad suficient de mare pentru a acorda un permis",
