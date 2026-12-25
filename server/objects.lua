@@ -1,5 +1,23 @@
 local sharedConfig = require 'config.shared'
 
+---@param src number
+---@param coords any
+---@return boolean? canHandle whether the player is an officer on duty close to the coords
+local function canHandleObject(src, coords)
+    local player = exports.qbx_core:GetPlayer(src)
+    return player and IsLeoAndOnDuty(player) and type(coords) == 'vector3'
+        and #(GetEntityCoords(GetPlayerPed(src)) - coords) <= 10.0
+end
+
+---@param model any
+---@return boolean
+local function isPoliceObject(model)
+    for _, object in pairs(sharedConfig.objects) do
+        if object.model == model then return true end
+    end
+    return false
+end
+
 ---Spawns object
 ---@param modelHash string
 ---@param coords vector4
@@ -32,7 +50,8 @@ end
 ---Spawns spike strip
 ---@param coords vector3
 ---@param heading number
-lib.callback.register('police:server:spawnSpikeStrip', function(_, coords, heading)
+lib.callback.register('police:server:spawnSpikeStrip', function(source, coords, heading)
+    if not canHandleObject(source, coords) then return nil, 'error.on_duty_police_only' end
     if #GlobalState.spikeStrips > sharedConfig.maxSpikes then return nil, 'error.no_spikestripe' end
     local objects, netid = spawnObject(GlobalState.spikeStrips, `P_ld_stinger_s`,
                                        vector4(coords.x, coords.y, coords.z, heading), 1, true)
@@ -45,7 +64,10 @@ end)
 ---@param modelHash string
 ---@param coords vector3
 ---@param heading number
-lib.callback.register('police:server:spawnObject', function(_, modelHash, coords, heading)
+lib.callback.register('police:server:spawnObject', function(source, modelHash, coords, heading)
+    if not canHandleObject(source, coords) or not isPoliceObject(modelHash) then
+        return nil, 'error.on_duty_police_only'
+    end
     local objects, netid = spawnObject(GlobalState.policeObjects, modelHash,
                                        vector4(coords.x, coords.y, coords.z, heading), 0.3)
     GlobalState.policeObjects = objects
@@ -53,19 +75,24 @@ lib.callback.register('police:server:spawnObject', function(_, modelHash, coords
     return netid
 end)
 
-local function despawnObject(objects, index)
-    DeleteEntity(NetworkGetEntityFromNetworkId(objects[index]))
+local function despawnObject(src, objects, index)
+    if not objects[index] then return objects end
+    local object = NetworkGetEntityFromNetworkId(objects[index])
+    local coords = GetEntityCoords(DoesEntityExist(object) and object or GetPlayerPed(src))
+    if not canHandleObject(src, coords) then return objects end
+
+    DeleteEntity(object)
     objects[index] = objects[#objects]
     objects[#objects] = nil
     return objects
 end
 
 RegisterNetEvent('police:server:despawnSpikeStrip', function(index)
-    GlobalState.spikeStrips = despawnObject(GlobalState.spikeStrips, index)
+    GlobalState.spikeStrips = despawnObject(source, GlobalState.spikeStrips, index)
 end)
 
 RegisterNetEvent('police:server:despawnObject', function(index)
-    GlobalState.policeObjects = despawnObject(GlobalState.policeObjects, index)
+    GlobalState.policeObjects = despawnObject(source, GlobalState.policeObjects, index)
 end)
 
 AddEventHandler('onResourceStart', function (resourceName)
