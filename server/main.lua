@@ -734,6 +734,10 @@ RegisterNetEvent('police:server:SeizeCash', function(targetSrc)
     if not targetPlayer then return end
 
     local moneyAmount = targetPlayer.PlayerData.money.cash
+    if moneyAmount <= 0 then
+        return exports.qbx_core:Notify(src, locale('info.cash_found', 0), 'inform')
+    end
+
     local hasBag, reason = player.Functions.AddItem('moneybag', 1, false, { cash = moneyAmount })
     if not hasBag then
         if reason == 'inventory_full' then
