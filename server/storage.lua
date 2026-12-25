@@ -4,7 +4,7 @@ function IsVehicleOwned(plate)
 end
 
 function FetchImpoundedVehicles()
-    local result = MySQL.query.await('SELECT * FROM player_vehicles WHERE state = 2')
+    local result = MySQL.query.await('SELECT id, vehicle, plate, mods, engine, body, fuel FROM player_vehicles WHERE state = 2')
     if result[1] then
         return result
     end
