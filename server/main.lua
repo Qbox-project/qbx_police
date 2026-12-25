@@ -277,9 +277,17 @@ RegisterNetEvent('police:server:Radar', function(fine)
     exports.qbx_core:Notify(src, locale('info.fine_received', price), 'inform')
 end)
 
+---@param text? string
+---@param camId? number | string
+---@param playerSource? number player to locate, ignored when a client sends the event
 RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource)
-    if not playerSource then playerSource = source end
-    local ped = GetPlayerPed(playerSource)
+    if type(source) == 'number' then
+        if text ~= nil and type(text) ~= 'string' then return end
+        if camId ~= nil and type(camId) ~= 'number' and type(camId) ~= 'string' then return end
+        playerSource = source
+    end
+
+    local ped = GetPlayerPed(playerSource or source)
     local coords = GetEntityCoords(ped)
     local players = exports.qbx_core:GetQBPlayers()
     for k, v in pairs(players) do
