@@ -108,7 +108,7 @@
         "trash": "Smetie",
         "trash_enter": "[~g~E~s~] Odpadkový kôš",
         "stash_enter": "[~g~E~s~] Otvoriť úložisko",
-        "target_location": "Lokácia osoby ${firstname} ${lastname} je vyznačená na mape",
+        "target_location": "Lokácia osoby %s %s je vyznačená na mape",
         "anklet_location": "Lokácia sledovača",
         "new_call": "Nový hovor"
     },

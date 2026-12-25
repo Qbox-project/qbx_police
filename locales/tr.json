@@ -120,7 +120,7 @@
         "anklet_location": "Bileklik konumu",
         "new_call": "Yeni Çağrı",
         "officer_down": "Memur %s | %s Yaralı",
-        "plate_triggered": "%s plakalı bir araç, radar #%s tarafından işaretlendi",
+        "plate_triggered": "%s plakalı bir araç, %s üzerinde radar #%s tarafından işaretlendi",
         "plate_triggered_blip": "Radar #%s tarafından araç işaretlendi",
         "camera_id":  " - Kamera ID: "
     },
