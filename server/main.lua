@@ -272,6 +272,29 @@ RegisterNetEvent('police:server:TakeOutImpound', function(plate, garage)
     exports.qbx_core:Notify(src, locale('success.impound_vehicle_removed'), 'success')
 end)
 
+RegisterNetEvent('qbx_police:server:storeVehicle', function()
+    local src = source
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
+
+    local vehicle = GetVehiclePedIsIn(GetPlayerPed(src), false)
+    if vehicle == 0 then return end
+
+    local coords, locations = GetEntityCoords(vehicle), sharedConfig.locations
+    if not isAtLocation(src, coords, locations.vehicle)
+        and not isAtLocation(src, coords, locations.impound)
+        and not isAtLocation(src, coords, locations.helicopter)
+    then
+        return
+    end
+
+    ForgetVehiclePosition(qbx.getVehiclePlate(vehicle))
+    exports.qbx_core:DeleteVehicle(vehicle)
+end)
+
 local function isTargetTooFar(src, targetSrc, maxDistance)
     maxDistance = maxDistance or 2.5
     local playerPed = GetPlayerPed(src)

@@ -243,7 +243,7 @@ local function uiPrompt(promptType, id)
                 elseif promptType == 'garage' then
                     if not inGarage then return end
                     if cache.vehicle then
-                        DeleteVehicle(cache.vehicle)
+                        TriggerServerEvent('qbx_police:server:storeVehicle')
                         lib.hideTextUI()
                         break
                     else
@@ -258,7 +258,7 @@ local function uiPrompt(promptType, id)
                 elseif promptType == 'impound' then
                     if not inImpound then return end
                     if cache.vehicle then
-                        DeleteVehicle(cache.vehicle)
+                        TriggerServerEvent('qbx_police:server:storeVehicle')
                         lib.hideTextUI()
                         break
                     else
@@ -269,7 +269,7 @@ local function uiPrompt(promptType, id)
                 elseif promptType == 'heli' then
                     if not inHelicopter then return end
                     if cache.vehicle then
-                        DeleteVehicle(cache.vehicle)
+                        TriggerServerEvent('qbx_police:server:storeVehicle')
                         lib.hideTextUI()
                         break
                     else
