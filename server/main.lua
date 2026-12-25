@@ -661,11 +661,14 @@ RegisterNetEvent('police:server:SeizeCash', function(targetSrc)
 
     local player = exports.qbx_core:GetPlayer(src)
     if not player then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
     local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
     if not targetPlayer then return end
 
     local moneyAmount = targetPlayer.PlayerData.money.cash
-    targetPlayer.Functions.RemoveMoney('cash', moneyAmount, 'police-cash-seized')
+    if not targetPlayer.Functions.RemoveMoney('cash', moneyAmount, 'police-cash-seized') then return end
     player.Functions.AddItem('moneybag', 1, false, { cash = moneyAmount })
     exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.cash_confiscated'), 'inform')
 end)
@@ -925,8 +928,13 @@ RegisterNetEvent('police:server:SetTracker', function(targetId)
     local src = source
     if isTargetTooFar(src, targetId) then return end
 
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
     local target = exports.qbx_core:GetPlayer(targetId)
-    if not exports.qbx_core:GetPlayer(src) or not target then return end
+    if not target then return end
 
     local trackerMeta = target.PlayerData.metadata.tracker
     if trackerMeta then
