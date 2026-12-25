@@ -386,7 +386,8 @@ lib.addCommand('911p', {
     params = {{
         name = 'message',
         type = 'longString',
-        help = locale('commands.message_sent')
+        help = locale('commands.message_sent'),
+        optional = true
     }},
 }, function(source, args)
     local message = args.message or locale('commands.civilian_call')
