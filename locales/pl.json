@@ -33,7 +33,9 @@
         "player_not_found": "Nie znaleziono gracza",
         "insufficient_funds": "Gracz nie ma wystarczających środków",
         "invalid_fine": "Nieprawidłowe dane mandatu",
-        "fine_payment_failed": "Płatność mandatu nie powiodła się, pieniądze zwrócono obywatelowi"
+        "fine_payment_failed": "Płatność mandatu nie powiodła się, pieniądze zwrócono obywatelowi",
+        "no_money_bag_space": "Nie masz wystarczająco miejsca na torbę z pieniędzmi",
+        "seize_cash_failed": "Nie udało się skonfiskować gotówki"
     },
     "success": {
         "uncuffed": "Odkuto",

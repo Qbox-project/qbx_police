@@ -33,7 +33,9 @@
         "player_not_found": "Giocatore non trovato",
         "insufficient_funds": "Il giocatore non ha abbastanza soldi",
         "invalid_fine": "Dati della multa non validi",
-        "fine_payment_failed": "Pagamento della multa non riuscito, il cittadino è stato rimborsato"
+        "fine_payment_failed": "Pagamento della multa non riuscito, il cittadino è stato rimborsato",
+        "no_money_bag_space": "Non hai abbastanza spazio per una borsa di denaro",
+        "seize_cash_failed": "Non è stato possibile sequestrare il denaro"
     },
     "success": {
         "uncuffed": "Sei stato smanettato",

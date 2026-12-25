@@ -33,7 +33,9 @@
         "player_not_found": "Spelaren hittades inte",
         "insufficient_funds": "Spelaren har inte tillräckligt med pengar",
         "invalid_fine": "Ogiltiga uppgifter om boten",
-        "fine_payment_failed": "Betalningen av boten misslyckades och medborgaren fick tillbaka pengarna"
+        "fine_payment_failed": "Betalningen av boten misslyckades och medborgaren fick tillbaka pengarna",
+        "no_money_bag_space": "Du har inte tillräckligt med plats för en pengapåse",
+        "seize_cash_failed": "Pengarna kunde inte beslagtas"
     },
     "success": {
         "uncuffed": "Du har blivit fri från handfängsel",

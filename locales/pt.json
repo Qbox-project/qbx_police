@@ -33,7 +33,9 @@
         "player_not_found": "Jogador não encontrado",
         "insufficient_funds": "O jogador não tem fundos suficientes",
         "invalid_fine": "Dados da multa inválidos",
-        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado"
+        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado",
+        "no_money_bag_space": "Não tens espaço suficiente para um saco de dinheiro",
+        "seize_cash_failed": "Não foi possível apreender o dinheiro"
     },
     "success": {
         "uncuffed": "Foi desalgemado",

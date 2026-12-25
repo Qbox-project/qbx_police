@@ -33,7 +33,9 @@
         "player_not_found": "Pelaajaa ei löytynyt",
         "insufficient_funds": "Pelaajalla ei ole tarpeeksi rahaa",
         "invalid_fine": "Virheelliset sakon tiedot",
-        "fine_payment_failed": "Sakon maksu epäonnistui, rahat palautettiin kansalaiselle"
+        "fine_payment_failed": "Sakon maksu epäonnistui, rahat palautettiin kansalaiselle",
+        "no_money_bag_space": "Sinulla ei ole tarpeeksi tilaa rahakassille",
+        "seize_cash_failed": "Käteistä ei voitu takavarikoida"
     },
     "success": {
         "uncuffed": "Olet nyt vapaa",

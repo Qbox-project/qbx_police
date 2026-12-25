@@ -33,7 +33,9 @@
     "player_not_found": "Player not found",
     "insufficient_funds": "Player has insufficient funds",
     "invalid_fine": "Invalid fine details provided",
-    "fine_payment_failed": "Fine payment failed; the citizen was refunded"
+    "fine_payment_failed": "Fine payment failed; the citizen was refunded",
+    "no_money_bag_space": "You don't have enough space for a money bag",
+    "seize_cash_failed": "The cash could not be seized"
   },
   "success": {
     "uncuffed": "You have been uncuffed",
