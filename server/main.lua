@@ -377,7 +377,7 @@ lib.callback.register('police:server:CuffPlayer', function(src, cuffedSrc, isSof
     setCuffed(cuffedPlayer, isCuffed)
     cuffLockedUntil[target] = now + 2500
 
-    return true
+    return true, isCuffed
 end)
 
 RegisterNetEvent('police:server:EscortPlayer', function(escortSrc)

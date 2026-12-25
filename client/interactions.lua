@@ -32,13 +32,15 @@ local function playCuffSound(name)
     end)
 end
 
-local function handCuffAnimation()
-    playCuffSound(QBX.PlayerData.metadata.ishandcuffed and 'Cuff' or 'Uncuff')
+---@param isCuffed boolean whether the suspect gets cuffed or uncuffed
+local function handCuffAnimation(isCuffed)
+    local cuffSound = isCuffed and 'Cuff' or 'Uncuff'
+    playCuffSound(cuffSound)
 
     lib.requestAnimDict('mp_arrest_paired')
     Wait(100)
     TaskPlayAnim(cache.ped, 'mp_arrest_paired', 'cop_p2_back_right', 3.0, 3.0, -1, 48, 0, false, false, false)
-    playCuffSound('Cuff')
+    playCuffSound(cuffSound)
     Wait(3500)
     TaskPlayAnim(cache.ped, 'mp_arrest_paired', 'exit', 3.0, 3.0, -1, 48, 0, false, false, false)
     RemoveAnimDict('mp_arrest_paired')
@@ -269,9 +271,8 @@ RegisterNetEvent('police:client:CuffPlayerSoft', function()
         return exports.qbx_core:Notify(locale('error.vehicle_cuff'), 'error')
     end
 
-    if lib.callback.await('police:server:CuffPlayer', false, playerId, true) then
-        handCuffAnimation()
-    end
+    local isAccepted, isCuffed = lib.callback.await('police:server:CuffPlayer', false, playerId, true)
+    if isAccepted then handCuffAnimation(isCuffed) end
 end)
 
 RegisterNetEvent('police:client:CuffPlayer', function()
@@ -289,9 +290,8 @@ RegisterNetEvent('police:client:CuffPlayer', function()
         return exports.qbx_core:Notify(locale('error.vehicle_cuff'), 'error')
     end
 
-    if lib.callback.await('police:server:CuffPlayer', false, playerId, false) then
-        handCuffAnimation()
-    end
+    local isAccepted, isCuffed = lib.callback.await('police:server:CuffPlayer', false, playerId, false)
+    if isAccepted then handCuffAnimation(isCuffed) end
 end)
 
 RegisterNetEvent('police:client:GetEscorted', function(playerId)
