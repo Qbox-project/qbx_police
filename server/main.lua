@@ -138,7 +138,9 @@ exports.qbx_core:CreateUseableItem('handcuffs', function(source)
 end)
 
 exports.qbx_core:CreateUseableItem('moneybag', function(source, item)
-    if not item.info or item.info == '' then return end
+    local metadata = item.metadata or item.info
+    local cash = type(metadata) == 'table' and tonumber(metadata.cash)
+    if not cash then return end
     local player = exports.qbx_core:GetPlayer(source)
     if not player
         or player.PlayerData.job.type == 'leo'
@@ -147,7 +149,9 @@ exports.qbx_core:CreateUseableItem('moneybag', function(source, item)
     then
         return
     end
-    player.Functions.AddMoney('cash', tonumber(item.info.cash), 'used-moneybag')
+    if not player.Functions.AddMoney('cash', cash, 'used-moneybag') then
+        player.Functions.AddItem('moneybag', 1, item.slot, metadata)
+    end
 end)
 
 -- Callbacks
