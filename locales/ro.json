@@ -103,7 +103,7 @@
         "off_duty": "[E] - Iesi din tura",
         "onoff_duty": "Intra/Iesi din tura",
         "stash": "Fiset %s",
-        "delete_spike": "[~r~E~s~] Sterge tepusele",
+        "delete_spike": "[E] Sterge tepusele",
         "close_camera": "Inchide camera",
         "bullet_casing": "[~g~G~s~] Cartusele %s",
         "casing": "Cartuse",
