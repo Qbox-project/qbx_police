@@ -680,6 +680,9 @@ else
         stopCarrying(targetPlayer.PlayerData.source)
         if GetResourceState('qbx_prison') == 'started' then
             exports.qbx_prison:JailPlayer(targetPlayer.PlayerData.source, time)
+        elseif GetResourceState('xt-prison') == 'started' then
+            -- xt-prison handles this event too
+            TriggerClientEvent('police:client:DeEscort', targetPlayer.PlayerData.source)
         else
             TriggerClientEvent('police:client:SendToJail', targetPlayer.PlayerData.source, time)
         end
