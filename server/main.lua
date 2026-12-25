@@ -971,10 +971,11 @@ RegisterNetEvent('evidence:server:AddFingerprintToInventory', function(fingerId,
 end)
 
 RegisterNetEvent('evidence:server:CreateCasing', function(weapon, serial, coords)
-    if not areValidCoords(coords) then return end
+    local currentWeapon = exports.ox_inventory:GetCurrentWeapon(source)
+    if not currentWeapon or not areValidCoords(coords) then return end
 
     local casingId = generateId(casings)
-    local serieNumber = exports.ox_inventory:GetCurrentWeapon(source).metadata.serial
+    local serieNumber = currentWeapon.metadata.serial
     if not serieNumber then
         serieNumber = serial
     end
