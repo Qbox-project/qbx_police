@@ -164,7 +164,7 @@ lib.callback.register('qbx_policejob:server:spawnVehicle', function(source, mode
     if vehId then
         if type(vehId) ~= 'number' or not isAtLocation(source, coords, sharedConfig.locations.impound) then return end
         local vehicle = FetchImpoundedVehicle(vehId)
-        if not vehicle then return end
+        if not vehicle or not ClaimImpoundedVehicle(vehId) then return end
         model, plate = vehicle.vehicle, vehicle.plate
     else
         if not canTakeOutVehicle(player, model, coords) then return end
@@ -172,13 +172,17 @@ lib.callback.register('qbx_policejob:server:spawnVehicle', function(source, mode
         if not plate then return end
     end
 
-    local netId, veh = qbx.spawnVehicle({
+    local isSpawned, netId, veh = pcall(qbx.spawnVehicle, {
         model = model,
         spawnSource = coords,
         warp = GetPlayerPed(source)
     })
 
-    if not netId or netId == 0 or not veh or veh == 0 then return end
+    if not isSpawned or not netId or netId == 0 or not veh or veh == 0 then
+        if not isSpawned then lib.print.error(netId) end
+        if vehId then ReturnToImpound(vehId) end
+        return
+    end
 
     SetVehicleNumberPlateText(veh, plate)
     if giveKeys == true then exports.qbx_vehiclekeys:GiveKeys(source, veh) end

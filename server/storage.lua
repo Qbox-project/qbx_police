@@ -16,8 +16,19 @@ function FetchImpoundedVehicle(id)
     return MySQL.single.await('SELECT vehicle, plate FROM player_vehicles WHERE id = ? AND state = 2', {id})
 end
 
+---@param id integer
+---@return boolean isClaimed false if somebody else took the vehicle out first
+function ClaimImpoundedVehicle(id)
+    return MySQL.update.await('UPDATE player_vehicles SET state = 0 WHERE id = ? AND state = 2', {id}) == 1
+end
+
+---@param id integer
+function ReturnToImpound(id)
+    MySQL.update('UPDATE player_vehicles SET state = 2 WHERE id = ? AND state = 0', {id})
+end
+
 function Unimpound(plate)
-    MySQL.update('UPDATE player_vehicles SET state = 0 WHERE plate = ?', {plate})
+    MySQL.update('UPDATE player_vehicles SET state = 0 WHERE plate = ? AND state = 2', {plate})
 end
 
 ---@param plate string
