@@ -147,6 +147,7 @@ RegisterNetEvent('police:client:policeAlert', function(coords, text, camId)
         SetBlipAlpha(blip2, transG)
         if transG == 0 then
             RemoveBlip(blip)
+            RemoveBlip(blip2)
             return
         end
     end
