@@ -1,3 +1,4 @@
+local serverConfig = require 'config.server'
 local sharedConfig = require 'config.shared'
 local loaded, clientConfig = pcall(require, 'config.client')
 local playerStatus = {}
@@ -619,6 +620,33 @@ RegisterNetEvent('police:server:SeizeCash', function(targetSrc)
     targetPlayer.Functions.RemoveMoney('cash', moneyAmount, 'police-cash-seized')
     player.Functions.AddItem('moneybag', 1, false, { cash = moneyAmount })
     exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.cash_confiscated'), 'inform')
+end)
+
+RegisterNetEvent('police:server:SeizeDriverLicense', function(targetSrc)
+    local src = source
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player or type(targetSrc) ~= 'number' then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
+    if not IsLeoAndOnDuty(player, serverConfig.licenseRank) then
+        return exports.qbx_core:Notify(src, locale('error.rank_revoke'), 'error')
+    end
+
+    local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
+    if not targetPlayer or isTargetTooFar(src, targetSrc) then
+        return exports.qbx_core:Notify(src, locale('error.none_nearby'), 'error')
+    end
+
+    local licenses = targetPlayer.PlayerData.metadata.licences
+    if not licenses or not licenses.driver then
+        return exports.qbx_core:Notify(src, locale('error.no_driver_license'), 'error')
+    end
+
+    licenses.driver = false
+    targetPlayer.Functions.SetMetaData('licences', licenses)
+    exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.driving_license_confiscated'), 'inform')
+    exports.qbx_core:Notify(src, locale('success.revoke_license'), 'success')
 end)
 
 RegisterNetEvent('police:server:RobPlayer', function(targetSrc)

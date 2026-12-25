@@ -158,6 +158,12 @@ RegisterNetEvent('police:client:SeizeCash', function()
     TriggerServerEvent('police:server:SeizeCash', playerId)
 end)
 
+RegisterNetEvent('police:client:SeizeDriverLicense', function()
+    local player = getClosestPlayer()
+    if not player then return end
+    TriggerServerEvent('police:server:SeizeDriverLicense', GetPlayerServerId(player))
+end)
+
 RegisterNetEvent('police:client:RobPlayer', function()
     local player, playerPed = getClosestPlayer()
     if not player or not playerPed then return end
