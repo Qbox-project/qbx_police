@@ -639,7 +639,7 @@ end)
 
 RegisterNetEvent('police:server:FlaggedPlateTriggered', function(radar, plate, street)
     local src = tonumber(source)
-    if not src then return end
+    if not src or not isPlateFlagged(plate) then return end
     local coords = GetEntityCoords(GetPlayerPed(src))
     local players = exports.qbx_core:GetQBPlayers()
     for officerSrc, player in pairs(players) do
