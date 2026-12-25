@@ -9,6 +9,7 @@ local updatingCops = false
 local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
 local alertCooldown = 2000
 local maxAlertLength = 200
+local maxDepotPrice = 2147483647 -- the depotprice column is a 32-bit integer
 ---@type table<number, number> game time of the last police alert each client sent
 local lastAlerts = {}
 ---@type table<number, number> game time until which a player may remove their own cuffs
@@ -850,6 +851,7 @@ RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, bo
     price = tonumber(price) or 0
     body, engine, fuel = tonumber(body), tonumber(engine), tonumber(fuel)
     if price < 0 or not isFiniteNumber(price) or not isFiniteNumber(body) or not isFiniteNumber(engine) or not isFiniteNumber(fuel) then return end
+    price = math.min(price, maxDepotPrice)
 
     if IsVehicleOwned(plate) then
         damage = type(damage) == 'table' and damage or {}
