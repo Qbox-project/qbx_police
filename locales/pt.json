@@ -28,7 +28,12 @@
         "have_evidence_bag": "Deves ter um saco de provas vazio contigo",
         "no_driver_license": "Sem carta de condução",
         "not_cuffed_dead": "O civil não está algemado ou morto",
-        "no_rob": "Esta pessoa não está algemada, morta, ou de mãos ao ar"
+        "no_rob": "Esta pessoa não está algemada, morta, ou de mãos ao ar",
+        "target_too_far": "O alvo está demasiado longe",
+        "player_not_found": "Jogador não encontrado",
+        "insufficient_funds": "O jogador não tem fundos suficientes",
+        "invalid_fine": "Dados da multa inválidos",
+        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado"
     },
     "success": {
         "uncuffed": "Foi desalgemado",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "O Veículo %s foi sinalizado por %s",
         "impound_vehicle_removed": "Veículo retirado do depósito!",
         "impounded": "Veículo apreendido",
-        "escapedcuff": "Escapaste das algemas!"
+        "escapedcuff": "Escapaste das algemas!",
+        "fine_issued": "Foste multado em €%d por: %s pelo agente %s (%s)",
+        "fine_sent": "Multaste %s em €%d"
     },
     "info": {
         "mr": "Sr.",
@@ -122,7 +129,14 @@
         "officer_down": "Agente %s | %s Abatido",
         "plate_triggered": "Um veículo com a matrícula %s foi sinalizado em %s pelo radar #%s",
         "plate_triggered_blip": "Veículo sinalizado pelo radar #%s",
-        "camera_id":  " - ID da Câmara: "
+        "camera_id":  " - ID da Câmara: ",
+        "fine_title": "Passar Multa",
+        "law_violated": "Lei/Infração Violada",
+        "law_placeholder": "ex.: excesso de velocidade, passar um sinal vermelho",
+        "fine_amount": "Valor da Multa (€)",
+        "officer_notes": "Notas do Agente (Opcional)",
+        "notes_placeholder": "Mais detalhes sobre a infração...",
+        "select_citizen": "Selecionar Cidadão"
     },
     "evidence": {
         "red_hands": "Mãos vermelhas",
@@ -183,7 +197,8 @@
         "police_report": "Relatório Policial",
         "message_sent": "Mensagem a ser enviada",
         "civilian_call": "Chamada Civil",
-        "emergency_call": "Nova Chamada 911"
+        "emergency_call": "Nova Chamada 911",
+        "fine": "Multar um jogador próximo (Apenas Polícia)"
     },
     "progressbar": {
         "blood_clear": "A limpar Sangue...",

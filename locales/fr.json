@@ -25,7 +25,15 @@
         "no_anklet": "Cette personne n'a pas de Bracelet éléctronique.",
         "have_evidence_bag": "Vous devez avoir un sac de preuve vide sur vous.",
         "no_driver_license": "Pas de permis de conduire",
-        "not_cuffed_dead": "Le civil n'est pas menotté ou mort."
+        "not_cuffed_dead": "Le civil n'est pas menotté ou mort.",
+        "in_vehicle": "Vous ne pouvez pas faire ça dans un véhicule",
+        "vehicle_flag": "véhicule déjà signalé.",
+        "no_rob": "Cette personne n'est ni menottée, ni morte, ni les mains en l'air",
+        "target_too_far": "La cible est trop loin",
+        "player_not_found": "Joueur introuvable",
+        "insufficient_funds": "Le joueur n'a pas assez d'argent",
+        "invalid_fine": "Les informations de l'amende ne sont pas valides",
+        "fine_payment_failed": "Le paiement de l'amende a échoué, le citoyen a été remboursé"
     },
     "success": {
         "uncuffed": "Vous avez été démenotté!",
@@ -41,7 +49,10 @@
         "put_anklet_on": "Vous avez mis un bracelet éléctronique sur %s %s.",
         "vehicle_flagged": "Vehicule %s à été signalé pour %s",
         "impound_vehicle_removed": "Le véhicule à été sortis de la fourrière!",
-        "impounded": "Vehicule mis en fourrière"
+        "impounded": "Vehicule mis en fourrière",
+        "escapedcuff": "Vous vous êtes libéré des menottes !",
+        "fine_issued": "Vous avez reçu une amende de $%d pour : %s par l'agent %s (%s)",
+        "fine_sent": "Vous avez donné une amende à %s de $%d"
     },
     "info": {
         "mr": "Mr.",
@@ -112,7 +123,20 @@
         "target_location": "La position de %s %s à été marqué sur votre carte.",
         "anklet_location": "Position du bracelet",
         "new_call": "Nouvel appel",
-        "officer_down": "Officier %s | %s Au sol"
+        "officer_down": "Officier %s | %s Au sol",
+        "camera_id_help": "ID de la caméra",
+        "searched_success": "Vous avez fini de fouiller cette personne",
+        "grab_veh": "[E] - Garage de véhicules",
+        "evidence": "[E] - Preuves",
+        "plate_triggered": "Un véhicule immatriculé %s a été signalé à %s par le radar #%s",
+        "plate_triggered_blip": "Véhicule signalé par le radar #%s",
+        "fine_title": "Donner une amende",
+        "law_violated": "Loi/infraction",
+        "law_placeholder": "ex. : excès de vitesse, feu rouge grillé",
+        "fine_amount": "Montant de l'amende ($)",
+        "officer_notes": "Notes de l'agent (facultatif)",
+        "notes_placeholder": "Détails supplémentaires sur l'infraction...",
+        "select_citizen": "Sélectionner un citoyen"
  },
     "evidence": {
         "red_hands": "Mains rouges",
@@ -173,7 +197,8 @@
         "police_report": "Rapport de police",
         "message_sent": "Message a envoyer",
         "civilian_call": "Appel civil",
-        "emergency_call": "Nouvel appel 911"
+        "emergency_call": "Nouvel appel 911",
+        "fine": "Donner une amende à un joueur proche (Police Only)"
     },
     "progressbar": {
         "blood_clear": "Nettoie le sang...",

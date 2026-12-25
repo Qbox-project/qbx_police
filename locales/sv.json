@@ -28,7 +28,12 @@
         "have_evidence_bag": "Du måste ha en tom bevisväska med dig",
         "no_driver_license": "Inget körkort",
         "not_cuffed_dead": "Personen är inte handfängslad eller död",
-        "no_rob": "Den här personen är inte handfängslad, död eller har händerna uppe"
+        "no_rob": "Den här personen är inte handfängslad, död eller har händerna uppe",
+        "target_too_far": "Målet är för långt bort",
+        "player_not_found": "Spelaren hittades inte",
+        "insufficient_funds": "Spelaren har inte tillräckligt med pengar",
+        "invalid_fine": "Ogiltiga uppgifter om boten",
+        "fine_payment_failed": "Betalningen av boten misslyckades och medborgaren fick tillbaka pengarna"
     },
     "success": {
         "uncuffed": "Du har blivit fri från handfängsel",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "Fordon %s har flaggats för %s",
         "impound_vehicle_removed": "Fordon taget ur beslag!",
         "impounded": "Fordon beslagtaget",
-        "escapedcuff": "Du slank ur handfängslena!"
+        "escapedcuff": "Du slank ur handfängslena!",
+        "fine_issued": "Du har fått böter på %d kr för: %s av polis %s (%s)",
+        "fine_sent": "Du bötfällde %s på %d kr"
     },
     "info": {
         "mr": "Herr",
@@ -122,7 +129,14 @@
         "officer_down": "Polis %s | %s är skadad",
         "plate_triggered": "Ett fordon med registreringsnummer %s flaggades på %s av radar #%s",
         "plate_triggered_blip": "Fordon flaggat av radar #%s",
-        "camera_id": " - Kamera-ID: "
+        "camera_id": " - Kamera-ID: ",
+        "fine_title": "Utfärda böter",
+        "law_violated": "Lagbrott/förseelse",
+        "law_placeholder": "t.ex. fortkörning, körning mot rött ljus",
+        "fine_amount": "Bötesbelopp (kr)",
+        "officer_notes": "Polisens anteckningar (valfritt)",
+        "notes_placeholder": "Fler uppgifter om förseelsen...",
+        "select_citizen": "Välj medborgare"
     },
     "evidence": {
         "red_hands": "Röda händer",
@@ -183,7 +197,8 @@
         "police_report": "Polisrapport",
         "message_sent": "Meddelande att skicka",
         "civilian_call": "Civilsamtal",
-        "emergency_call": "Nytt 112-samtal"
+        "emergency_call": "Nytt 112-samtal",
+        "fine": "Ge en spelare i närheten böter (Endast polis)"
     },
     "progressbar": {
         "blood_clear": "Tar bort blod...",

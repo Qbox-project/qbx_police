@@ -25,7 +25,15 @@
         "no_anklet": "Questa persona non ha una cavigliera.",
         "have_evidence_bag": "Devi avere una busta per le prove vuota con te",
         "no_driver_license": "Nessun licenza di guida",
-        "not_cuffed_dead": "Il cittadino non è arrestato o morto"
+        "not_cuffed_dead": "Il cittadino non è arrestato o morto",
+        "in_vehicle": "Non puoi farlo in un veicolo",
+        "vehicle_flag": "Veicolo già segnalato",
+        "no_rob": "Questa persona non è ammanettata, morta o con le mani alzate",
+        "target_too_far": "Il bersaglio è troppo lontano",
+        "player_not_found": "Giocatore non trovato",
+        "insufficient_funds": "Il giocatore non ha abbastanza soldi",
+        "invalid_fine": "Dati della multa non validi",
+        "fine_payment_failed": "Pagamento della multa non riuscito, il cittadino è stato rimborsato"
     },
     "success": {
         "uncuffed": "Sei stato smanettato",
@@ -40,7 +48,11 @@
         "put_anklet": "Hai messo su una cavigliera.",
         "put_anklet_on": "Hai messo una cavigliera su %s %s",
         "vehicle_flagged": "Veicolo %s segnalato per %s",
-        "impound_vehicle_removed": "Veicolo dissequestrato!"
+        "impound_vehicle_removed": "Veicolo dissequestrato!",
+        "impounded": "Veicolo sequestrato",
+        "escapedcuff": "Ti sei liberato dalle manette!",
+        "fine_issued": "Hai ricevuto una multa di $%d per: %s dall'agente %s (%s)",
+        "fine_sent": "Hai multato %s di $%d"
     },
     "info": {
         "mr": "Sr.",
@@ -110,7 +122,21 @@
         "stash_enter": "[~g~E~s~] Entra Armadietto",
         "target_location": "La posizione di %s %s è marcata sulla mappa",
         "anklet_location": "Posizione cavigliera",
-        "new_call": "Nuova chiamata"
+        "new_call": "Nuova chiamata",
+        "camera_id_help": "ID della telecamera",
+        "searched_success": "Hai finito di perquisire questa persona",
+        "grab_veh": "[E] - Garage Veicoli",
+        "evidence": "[E] - Prove",
+        "officer_down": "Agente %s | %s a terra",
+        "plate_triggered": "Un veicolo con targa %s è stato segnalato in %s dal radar #%s",
+        "plate_triggered_blip": "Veicolo segnalato dal radar #%s",
+        "fine_title": "Emetti multa",
+        "law_violated": "Legge/infrazione violata",
+        "law_placeholder": "es. eccesso di velocità, semaforo rosso",
+        "fine_amount": "Importo della multa ($)",
+        "officer_notes": "Note dell'agente (facoltativo)",
+        "notes_placeholder": "Ulteriori dettagli sull'infrazione...",
+        "select_citizen": "Seleziona cittadino"
     },
     "evidence": {
         "red_hands": "Mani Rosse",
@@ -171,13 +197,15 @@
         "police_report": "Report Polizia",
         "message_sent": "Messaggio da inviare",
         "civilian_call": "Chiamata Cittadino",
-        "emergency_call": "Nuova chiamata 911"
+        "emergency_call": "Nuova chiamata 911",
+        "fine": "Multa un giocatore vicino (Solo Polizia)"
     },
     "progressbar": {
         "blood_clear": "Pulendo sangue...",
         "bullet_casing": "Rimuovendo bossolo...",
         "robbing": "Rapinando persona...",
         "place_object": "Piazzando oggetto...",
-        "remove_object": "Rimuovendo oggetto..."
+        "remove_object": "Rimuovendo oggetto...",
+        "impound": "Sequestrando il veicolo.."
     }
 }

@@ -28,7 +28,12 @@
         "have_evidence_bag": "Boş bir delil poşeti bulundurmalısınız",
         "no_driver_license": "Sürücü belgesi yok",
         "not_cuffed_dead": "Sivil kelepçeli veya ölü değil",
-        "no_rob": "Bu kişi kelepçeli, ölü veya eller yukarıda değil"
+        "no_rob": "Bu kişi kelepçeli, ölü veya eller yukarıda değil",
+        "target_too_far": "Hedef çok uzakta",
+        "player_not_found": "Oyuncu bulunamadı",
+        "insufficient_funds": "Oyuncunun yeterli parası yok",
+        "invalid_fine": "Geçersiz ceza bilgileri",
+        "fine_payment_failed": "Ceza ödemesi başarısız oldu, vatandaşın parası iade edildi"
     },
     "success": {
         "uncuffed": "Kelepçeleriniz çözüldü",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "Araç %s için %s olarak işaretlendi",
         "impound_vehicle_removed": "Araç depodan çıkarıldı!",
         "impounded": "Araç el konuldu",
-        "escapedcuff": "Kelepçelerinizden kaçtınız!"
+        "escapedcuff": "Kelepçelerinizden kaçtınız!",
+        "fine_issued": "$%d ceza aldınız. Sebep: %s, Memur: %s (%s)",
+        "fine_sent": "%s adlı kişiye $%d ceza kestiniz"
     },
     "info": {
         "mr": "Bay",
@@ -122,7 +129,14 @@
         "officer_down": "Memur %s | %s Yaralı",
         "plate_triggered": "%s plakalı bir araç, %s üzerinde radar #%s tarafından işaretlendi",
         "plate_triggered_blip": "Radar #%s tarafından araç işaretlendi",
-        "camera_id":  " - Kamera ID: "
+        "camera_id":  " - Kamera ID: ",
+        "fine_title": "Ceza Kes",
+        "law_violated": "İhlal Edilen Yasa/Suç",
+        "law_placeholder": "örn. hız ihlali, kırmızı ışıkta geçme",
+        "fine_amount": "Ceza Tutarı ($)",
+        "officer_notes": "Memur Notları (İsteğe Bağlı)",
+        "notes_placeholder": "İhlalle ilgili ek ayrıntılar...",
+        "select_citizen": "Vatandaş Seç"
     },
     "evidence": {
         "red_hands": "Kızarmış eller",
@@ -183,7 +197,8 @@
         "police_report": "Polis Raporu",
         "message_sent": "Gönderilecek mesaj",
         "civilian_call": "Sivil Çağrı",
-        "emergency_call": "Yeni 911 Çağrısı"
+        "emergency_call": "Yeni 911 Çağrısı",
+        "fine": "Yakındaki bir oyuncuya ceza kes (Sadece Polis)"
     },
     "progressbar": {
         "blood_clear": "Kan temizleniyor...",

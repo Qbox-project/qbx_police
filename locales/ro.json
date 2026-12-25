@@ -25,7 +25,15 @@
         "no_anklet": "Cetateanul nu are bratara de urmarire la picior.",
         "have_evidence_bag": "Iti trebuie o punga pentru dovezi goala, se pare ca nu ai asa ceva la tine.",
         "no_driver_license": "Lipsa permis conducere",
-        "not_cuffed_dead": "Cetateanul nu are catusele puse si nici nu este mort/ranit."
+        "not_cuffed_dead": "Cetateanul nu are catusele puse si nici nu este mort/ranit.",
+        "in_vehicle": "Nu poti face asta intr-un vehicul",
+        "vehicle_flag": "Vehiculul are deja un flag activ",
+        "no_rob": "Aceasta persoana nu are catuse, nu este moarta si nici nu are mainile ridicate",
+        "target_too_far": "Tinta este prea departe",
+        "player_not_found": "Jucatorul nu a fost gasit",
+        "insufficient_funds": "Jucatorul nu are destui bani",
+        "invalid_fine": "Datele amenzii nu sunt valide",
+        "fine_payment_failed": "Plata amenzii a esuat, iar cetateanul si-a primit banii inapoi"
     },
     "success": {
         "uncuffed": "Ti-au fost scoase catusele",
@@ -41,7 +49,10 @@
         "put_anklet_on": "Ai montat un tracker pentru %s %s",
         "vehicle_flagged": "Vehiculul cu numarul %s are flag pentru %s",
         "impound_vehicle_removed": "Vehiculul a fost scos din impound!",
-        "impounded": "Vehicul confiscat (impounded)"
+        "impounded": "Vehicul confiscat (impounded)",
+        "escapedcuff": "Ai scapat din catuse!",
+        "fine_issued": "Ai primit o amenda de $%d pentru: %s de la ofiterul %s (%s)",
+        "fine_sent": "L-ai amendat pe %s cu $%d"
     },
     "info": {
         "mr": "D-nul.",
@@ -112,7 +123,20 @@
         "target_location": "Locatia pentru %s %s este marcata pe GPS.",
         "anklet_location": "Pozitionarea trackerului",
         "new_call": "Apel nou",
-        "officer_down": "Colegul nostru %s | %s a fost ranit!"
+        "officer_down": "Colegul nostru %s | %s a fost ranit!",
+        "camera_id_help": "ID-ul camerei video",
+        "searched_success": "Ai terminat perchezitia acestei persoane",
+        "grab_veh": "[E] - Garaj vehicule",
+        "evidence": "[E] - Dovezi",
+        "plate_triggered": "Un vehicul cu numarul %s a fost semnalat pe %s de radarul #%s",
+        "plate_triggered_blip": "Vehicul semnalat de radarul #%s",
+        "fine_title": "Da o amenda",
+        "law_violated": "Lege/abatere incalcata",
+        "law_placeholder": "ex. viteza excesiva, trecerea pe rosu",
+        "fine_amount": "Valoarea amenzii ($)",
+        "officer_notes": "Notele ofiterului (optional)",
+        "notes_placeholder": "Detalii suplimentare despre abatere...",
+        "select_citizen": "Alege cetateanul"
     },
     "evidence": {
         "red_hands": "Maini zgariate",
@@ -134,7 +158,7 @@
         "garage_title": "Vehicule MAI",
         "close": "⬅ Inchide meniul",
         "impound": "Vehicule confiscate",
-        "pol_impound": "Police Impound",
+        "pol_impound": "Vehicule confiscate de politie",
         "pol_garage": "Garaj MAI",
         "pol_armory": "Armurier"
     },
@@ -173,7 +197,8 @@
         "police_report": "Raport al M.A.I",
         "message_sent": "Mesaj de trimis",
         "civilian_call": "Apel de la cetateni",
-        "emergency_call": "Apel la 911"
+        "emergency_call": "Apel la 911",
+        "fine": "Amendeaza un jucator din apropiere (Doar pentru M.A.I)"
     },
     "progressbar": {
         "blood_clear": "Strangi urmele de sange...",
