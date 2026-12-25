@@ -399,9 +399,11 @@ end
 RegisterNetEvent('police:client:GetCuffed', function(playerId, isSoftcuff, isCuffed)
     if isCuffed == nil then
         isCuffed = not QBX.PlayerData.metadata.ishandcuffed
+        local cuffChange = cuffChanges
         if not lib.callback.await('qbx_police:server:setOwnCuffs', false, isCuffed) then
             return lib.print.warn('police:client:GetCuffed can\'t take off these cuffs, set the metadata "ishandcuffed" to false on the server instead')
         end
+        if cuffChange ~= cuffChanges then return end
     end
 
     cuffChanges += 1
