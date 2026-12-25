@@ -288,6 +288,7 @@ RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource
         playerSource, coords = source, nil
     end
 
+    text = text or locale('info.new_call')
     local ped = playerSource and GetPlayerPed(playerSource) or 0
     if not coords and ped ~= 0 then coords = GetEntityCoords(ped) end
     local players = exports.qbx_core:GetQBPlayers()
