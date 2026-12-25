@@ -448,7 +448,8 @@ local function getBreakOutTime()
 
     local time = 5000
     for i = 1, #difficulty do
-        time += 2000 / (skillCheckSpeeds[difficulty[i]] or difficulty[i].speedMultiplier or 1)
+        -- At speed 1 a round takes 2 seconds, but before ox_lib 3.32.5 around 12 on a slow client
+        time += 12000 / (skillCheckSpeeds[difficulty[i]] or difficulty[i].speedMultiplier or 1)
     end
     return time
 end
