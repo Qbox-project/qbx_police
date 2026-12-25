@@ -181,28 +181,6 @@ local function openImpoundMenu()
     lib.showContext('impoundMenu')
 end
 
----TODO: global evidence lockers instead of location specific
-local function openEvidenceLockerSelectInput(currentEvidence)
-    local input = lib.inputDialog(locale('info.evidence_stash', currentEvidence), {locale('info.slot')})
-    if not input then return end
-    local slotNumber = tonumber(input[1])
-    TriggerServerEvent('inventory:server:OpenInventory', 'stash', locale('info.current_evidence', currentEvidence, slotNumber), {
-        maxweight = 4000000,
-        slots = 500,
-    })
-    TriggerEvent('inventory:client:SetCurrentStash', locale('info.current_evidence', currentEvidence, slotNumber))
-end
-
-local function openEvidenceMenu()
-    local pos = GetEntityCoords(cache.ped)
-    for k, v in pairs(sharedConfig.locations.evidence) do
-        if #(pos - v) < 1 then
-            openEvidenceLockerSelectInput(k)
-            return
-        end
-    end
-end
-
 local function spawnHelicopter()
     if not inHelicopter then return end
     local plyCoords = GetEntityCoords(cache.ped)
@@ -251,10 +229,6 @@ local function uiPrompt(promptType, id)
                         lib.hideTextUI()
                         break
                     end
-                elseif promptType == 'evidence' then
-                    openEvidenceMenu()
-                    lib.hideTextUI()
-                    break
                 elseif promptType == 'impound' then
                     if not inImpound then return end
                     if cache.vehicle then
