@@ -1,6 +1,7 @@
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local isEscorting = false
+local isCarried = false
 local cuffType = 1
 local cuffChanges = 0
 local cuffAudioBank = 'MICHAEL_EVENT_AMANDA_1'
@@ -322,35 +323,55 @@ RegisterNetEvent('police:client:DeEscort', function()
     DetachEntity(cache.ped, true, false)
 end)
 
-RegisterNetEvent('police:client:GetKidnappedTarget', function(playerId)
-    if QBX.PlayerData.metadata.isdead
-        or QBX.PlayerData.metadata.ishandcuffed
-        or QBX.PlayerData.metadata.inlaststand
-    then
-        if not IsEscorted then
-            IsEscorted = true
-            local dragger = GetPlayerPed(GetPlayerFromServerId(playerId))
-            lib.playAnim(cache.ped, 'nm', 'firemans_carry', 8.0, -8.0, 100000, 33, 0, false, false, false)
-            AttachEntityToEntity(cache.ped, dragger, 0, 0.27, 0.15, 0.63, 0.5, 0.5, 0.0, false, false, false, false, 2,
-                false)
-        else
-            IsEscorted = false
-            DetachEntity(cache.ped, true, false)
-            ClearPedTasksImmediately(cache.ped)
-        end
-        TriggerEvent('hospital:client:isEscorted', IsEscorted)
-    end
+AddEventHandler('hospital:client:isEscorted', function(isEscorted)
+    if isEscorted or not isCarried then return end
+    isCarried = false
+    TriggerServerEvent('qbx_police:server:carryEnded')
 end)
 
-RegisterNetEvent('police:client:GetKidnappedDragger', function()
-    if not isEscorting then
+---@param playerId number
+---@param shouldHang? boolean decided by the server, nil if another resource triggers the event
+RegisterNetEvent('police:client:GetKidnappedTarget', function(playerId, shouldHang)
+    if shouldHang == false and not isCarried then return end
+    if shouldHang == nil then shouldHang = not IsEscorted end
+
+    if shouldHang then
+        if not (QBX.PlayerData.metadata.isdead
+            or QBX.PlayerData.metadata.ishandcuffed
+            or QBX.PlayerData.metadata.inlaststand)
+        then
+            return TriggerServerEvent('qbx_police:server:carryEnded')
+        end
+
+        IsEscorted = true
+        isCarried = true
+        local dragger = GetPlayerPed(GetPlayerFromServerId(playerId))
+        lib.playAnim(cache.ped, 'nm', 'firemans_carry', 8.0, -8.0, 100000, 33, 0, false, false, false)
+        if not isCarried then return ClearPedSecondaryTask(cache.ped) end
+        AttachEntityToEntity(cache.ped, dragger, 0, 0.27, 0.15, 0.63, 0.5, 0.5, 0.0, false, false, false, false, 2,
+            false)
+    else
+        IsEscorted = false
+        isCarried = false
+        DetachEntity(cache.ped, true, false)
+        ClearPedTasksImmediately(cache.ped)
+    end
+    TriggerEvent('hospital:client:isEscorted', IsEscorted)
+end)
+
+---@param shouldCarry? boolean decided by the server, nil if another resource triggers the event
+RegisterNetEvent('police:client:GetKidnappedDragger', function(_, shouldCarry)
+    if shouldCarry == nil then shouldCarry = not isEscorting end
+    if shouldCarry == isEscorting then return end
+
+    isEscorting = shouldCarry
+    if shouldCarry then
         lib.playAnim(cache.ped, 'missfinale_c2mcs_1', 'fin_c2_mcs_1_camman', 8.0, -8.0, 100000, 49, 0, false, false,
             false)
-        isEscorting = true
+        if not isEscorting then return ClearPedSecondaryTask(cache.ped) end
     else
         ClearPedSecondaryTask(cache.ped)
-        ClearPedTasksImmediately(cache.ped)
-        isEscorting = false
+        if not cache.vehicle then ClearPedTasksImmediately(cache.ped) end
     end
     TriggerEvent('hospital:client:SetEscortingState', isEscorting)
     TriggerEvent('qb-kidnapping:client:SetKidnapping', isEscorting)

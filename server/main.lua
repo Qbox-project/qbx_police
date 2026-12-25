@@ -10,6 +10,8 @@ local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
 local selfReleaseUntil = {}
 ---@type table<number, number> keeps two officers who act at once from undoing each other
 local cuffLockedUntil = {}
+---@type table<number, number> carriers by the player on their shoulder
+local carriers = {}
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
@@ -281,6 +283,34 @@ local function isTargetTooFar(src, targetSrc, maxDistance)
     end
 end
 
+---@param carrier number
+---@return number? target
+local function getCarriedPlayer(carrier)
+    for target, src in pairs(carriers) do
+        if src == carrier then return target end
+    end
+end
+
+---@param target number
+local function stopCarrying(target)
+    local carrier = carriers[target]
+    if not carrier then return end
+    carriers[target] = nil
+    TriggerClientEvent('police:client:GetKidnappedTarget', target, carrier, false)
+    TriggerClientEvent('police:client:GetKidnappedDragger', carrier, target, false)
+end
+
+---@param src number carrier or carried player
+local function endCarry(src)
+    stopCarrying(src)
+    local target = getCarriedPlayer(src)
+    if target then stopCarrying(target) end
+end
+
+RegisterNetEvent('qbx_police:server:carryEnded', function()
+    stopCarrying(source)
+end)
+
 ---@param player Player
 ---@param isCuffed boolean
 local function setCuffed(player, isCuffed)
@@ -337,6 +367,9 @@ end)
 
 AddEventHandler('qbx_core:server:onSetMetaData', function(key, _, value, src)
     if key == 'ishandcuffed' then Player(src).state.invBusy = value end
+    if not value or key ~= 'ishandcuffed' and key ~= 'isdead' and key ~= 'inlaststand' then return end
+    local target = getCarriedPlayer(src)
+    if target then stopCarrying(target) end
 end)
 
 AddEventHandler('QBCore:Server:PlayerLoaded', function(player)
@@ -344,6 +377,7 @@ AddEventHandler('QBCore:Server:PlayerLoaded', function(player)
 end)
 
 AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    endCarry(src)
     local player = exports.qbx_core:GetPlayer(src)
     if player and player.PlayerData.metadata.ishandcuffed then setCuffed(player, false) end
 end)
@@ -353,6 +387,7 @@ AddEventHandler('qbx_medical:server:playerRespawned', function(src)
 end)
 
 AddEventHandler('playerDropped', function()
+    endCarry(source)
     selfReleaseUntil[source] = nil
     cuffLockedUntil[source] = nil
 end)
@@ -398,14 +433,21 @@ end)
 
 RegisterNetEvent('police:server:KidnapPlayer', function(kidnapedSrc)
     local src = source
+    local carriedPlayer = getCarriedPlayer(src)
+    if carriedPlayer then return stopCarrying(carriedPlayer) end
+
     if isTargetTooFar(src, kidnapedSrc) then return end
     local player = exports.qbx_core:GetPlayer(source)
     local escortPlayer = exports.qbx_core:GetPlayer(kidnapedSrc)
     if not player or not escortPlayer then return end
 
+    local target = escortPlayer.PlayerData.source
+    if carriers[target] then return stopCarrying(target) end
+
     if escortPlayer.PlayerData.metadata.ishandcuffed or escortPlayer.PlayerData.metadata.isdead or escortPlayer.PlayerData.metadata.inlaststand then
-        TriggerClientEvent('police:client:GetKidnappedTarget', escortPlayer.PlayerData.source, player.PlayerData.source)
-        TriggerClientEvent('police:client:GetKidnappedDragger', player.PlayerData.source, escortPlayer.PlayerData.source)
+        carriers[target] = player.PlayerData.source
+        TriggerClientEvent('police:client:GetKidnappedTarget', target, player.PlayerData.source, true)
+        TriggerClientEvent('police:client:GetKidnappedDragger', player.PlayerData.source, target, true)
     else
         exports.qbx_core:Notify(src, locale('error.not_cuffed_dead'), 'error')
     end
@@ -488,6 +530,7 @@ else
             date = currentDate
         })
         releaseCuffs(targetPlayer)
+        stopCarrying(targetPlayer.PlayerData.source)
         if GetResourceState('qbx_prison') == 'started' then
             exports.qbx_prison:JailPlayer(targetPlayer.PlayerData.source, time)
         else
