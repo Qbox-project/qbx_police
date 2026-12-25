@@ -87,16 +87,25 @@ local function generateId(table)
     return id
 end
 
-RegisterNetEvent('police:server:SendTrackerLocation', function(coords, requestId)
-    local target = exports.qbx_core:GetPlayer(source)
+---@param target Player player who wears the ankle monitor
+---@param officerSrc number
+function SendTrackerLocation(target, officerSrc)
+    local coords = GetEntityCoords(GetPlayerPed(target.PlayerData.source))
     local msg = locale('info.target_location', target.PlayerData.charinfo.firstname, target.PlayerData.charinfo.lastname)
     local alertData = {
         title = locale('info.anklet_location'),
         coords = coords,
         description = msg
     }
-    TriggerClientEvent('police:client:TrackerMessage', requestId, msg, coords)
-    TriggerClientEvent('qb-phone:client:addPoliceAlert', requestId, alertData)
+    TriggerClientEvent('police:client:TrackerMessage', officerSrc, msg, coords)
+    TriggerClientEvent('qb-phone:client:addPoliceAlert', officerSrc, alertData)
+end
+
+RegisterNetEvent('police:server:SendTrackerLocation', function(_, requestId)
+    local target = exports.qbx_core:GetPlayer(source)
+    local officer = type(requestId) == 'number' and exports.qbx_core:GetPlayer(requestId)
+    if not target or not target.PlayerData.metadata.tracker or not officer or not IsLeoAndOnDuty(officer) then return end
+    SendTrackerLocation(target, requestId)
 end)
 
 -- Items
