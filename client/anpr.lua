@@ -56,7 +56,7 @@ CreateThread(function()
         speedCams[#speedCams + 1] = point
 
         function point:onEnter()
-            handleSpeedCam(self, #speedCams)
+            handleSpeedCam(self, i)
         end
     end
 end)
