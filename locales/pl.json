@@ -128,6 +128,7 @@
         "target_location": "Lokalizacja %s %s została zaznaczona na mapie",
         "anklet_location": "Lokalizacja nadajnika na kostce",
         "new_call": "Nowe zgłoszenie",
+        "police_notified": "Policja została już powiadomiona",
         "officer_down": "Oficer %s | %s Ranny",
         "plate_triggered": "Pojazd o numerze rejestracyjnym %s został oznaczony na %s przez radar #%s",
         "plate_triggered_blip": "Pojazd oznaczony przez radar #%s",

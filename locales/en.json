@@ -128,6 +128,7 @@
     "target_location": "The location of %s %s is marked on your map",
     "anklet_location": "Anklet location",
     "new_call": "New Call",
+    "police_notified": "The police have already been notified",
     "officer_down": "Officer %s | %s Down",
     "plate_triggered": "A vehicle with plate %s was flagged on %s by radar #%s",
     "plate_triggered_blip": "Vehicle flagged by radar #%s",

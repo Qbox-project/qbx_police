@@ -129,6 +129,7 @@
         "target_location": "Der Aufenthaltsort von %s %s ist auf der Karte markiert",
         "anklet_location": "Ort der Fußfessel",
         "new_call": "Neuer Anruf",
+        "police_notified": "Die Polizei wurde bereits benachrichtigt",
         "officer_down": "Polizist %s | %s am Boden",
         "plate_triggered": "Ein Fahrzeug mit dem Kennzeichen %s wurde auf der Straße %s vom Radar #%s erfasst",
         "plate_triggered_blip": "Fahrzeug von Radar #%s erfasst",

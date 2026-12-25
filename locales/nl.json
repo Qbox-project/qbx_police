@@ -128,6 +128,7 @@
         "target_location": "De locatie van %s%s wordt op je kaart aangegeven",
         "anklet_location": "Locatie van de enkelband",
         "new_call": "Nieuwe oproep",
+        "police_notified": "De politie is al op de hoogte gebracht",
         "officer_down": "Agent %s | %s neergegaan",
         "plate_triggered": "Een voertuig met kenteken %s werd op %s gemarkeerd door radar #%s",
         "plate_triggered_blip": "Voertuig gemarkeerd door radar #%s",

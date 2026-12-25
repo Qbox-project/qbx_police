@@ -128,6 +128,7 @@
         "target_location": "Poloha %s %s je zaznamenána na vaší mapě",
         "anklet_location": "Poloha náramku na kotníku",
         "new_call": "Nový hovor",
+        "police_notified": "Policie již byla upozorněna",
         "officer_down": "Policista %s | %s Poraněn",
         "plate_triggered": "Vozidlo s registrační značkou %s bylo označeno na ulici %s radarovým systémem #%s",
         "plate_triggered_blip": "Vozidlo označeno radarovým systémem #%s",

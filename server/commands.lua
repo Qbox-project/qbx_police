@@ -1,5 +1,8 @@
 local config = require 'config.server'
 local sharedConfig = require 'config.shared'
+local callCooldown = 10000
+---@type table<number, number> game time of the last /911p of each player
+local lastCalls = {}
 
 ---if player is not leo or not on duty, notifies them
 ---@param player Player
@@ -390,7 +393,13 @@ lib.addCommand('911p', {
         optional = true
     }},
 }, function(source, args)
-    local message = args.message or locale('commands.civilian_call')
+    local now = GetGameTimer()
+    if lastCalls[source] and now - lastCalls[source] < callCooldown then
+        return exports.qbx_core:Notify(source, locale('info.police_notified'), 'inform')
+    end
+
+    lastCalls[source] = now
+    local message = args.message and args.message:sub(1, MaxAlertLength) or locale('commands.civilian_call')
     local ped = GetPlayerPed(source)
     local coords = GetEntityCoords(ped)
     local players = exports.qbx_core:GetQBPlayers()
@@ -401,6 +410,10 @@ lib.addCommand('911p', {
             TriggerClientEvent('police:client:policeAlert', officerSrc, coords, message)
         end
     end
+end)
+
+AddEventHandler('playerDropped', function()
+    lastCalls[source] = nil
 end)
 
 lib.addCommand('fine', {

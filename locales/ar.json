@@ -125,6 +125,7 @@
         "target_location": "%s %s تم تسجيله في الخريطة",
         "anklet_location": "ﻊﺒﺘﺗ ﻝﺎﺨﻠﺧ",
         "new_call": "اتصال جديد",
+        "police_notified": "تم إبلاغ الشرطة بالفعل",
         "officer_down": "%s | %s مات",
         "camera_id_help": "ايدي الكاميرا",
         "searched_success": "لقد انتهيت من تفتيش هذا الشخص",

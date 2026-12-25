@@ -125,6 +125,7 @@
         "target_location": "La localizacion de %s %s Esta marcada en el mapa",
         "anklet_location": "Localizacion tobillera",
         "new_call": "Nueva llamada",
+        "police_notified": "La policía ya ha sido avisada",
         "officer_down": "official %s | %s Salio de servicio",
         "camera_id": " - ID de Cámara: ",
         "searched_success": "Has terminado de cachear a esta persona",

@@ -8,7 +8,6 @@ local fingerDrops = {}
 local updatingCops = false
 local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
 local alertCooldown = 2000
-local maxAlertLength = 200
 local maxDepotPrice = 2147483647 -- the depotprice column is a 32-bit integer
 ---@type table<number, number> game time of the last police alert each client sent
 local lastAlerts = {}
@@ -27,6 +26,7 @@ local robberies = {}
 ---@type table<number, true> players who respawned in this tick
 local respawned = {}
 Plates = {}
+MaxAlertLength = 200
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
 if not loaded then
@@ -315,8 +315,8 @@ RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource
         if lastAlerts[source] and now - lastAlerts[source] < alertCooldown then return end
 
         lastAlerts[source] = now
-        text = text and text:sub(1, maxAlertLength)
-        camId = type(camId) == 'string' and camId:sub(1, maxAlertLength) or camId
+        text = text and text:sub(1, MaxAlertLength)
+        camId = type(camId) == 'string' and camId:sub(1, MaxAlertLength) or camId
         playerSource, coords = source, nil
     end
 
