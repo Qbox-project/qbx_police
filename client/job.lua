@@ -158,7 +158,7 @@ local function openImpoundMenu()
         for _, v in pairs(result) do
             local enginePercent = qbx.math.round(v.engine / 10, 0)
             local currentFuel = v.fuel
-            local vName = vehicles[v.vehicle].name
+            local vName = vehicles[v.vehicle]?.name or v.vehicle
 
             options[#options + 1] = {
                 title = vName..' ['..v.plate..']',
