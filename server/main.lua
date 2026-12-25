@@ -454,14 +454,27 @@ RegisterNetEvent('police:server:BillPlayer', function(targetSrc, price)
     exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.fine_received', price), 'inform')
 end)
 
-if not IsUsingXTPrison then
+---@param src number
+---@param targetSrc number
+---@param maxDistance? number
+---@return Player?
+local function getJailTarget(src, targetSrc, maxDistance)
+    if isTargetTooFar(src, targetSrc, maxDistance) then return end
+
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player or player.PlayerData.job.type ~= 'leo' then return end
+    return exports.qbx_core:GetPlayer(targetSrc)
+end
+
+if IsUsingXTPrison then
+    -- xt-prison handles this event too, but leaves the cuffs on
+    RegisterNetEvent('police:server:JailPlayer', function(targetSrc)
+        releaseCuffs(getJailTarget(source, targetSrc, 5.0))
+    end)
+else
     RegisterNetEvent('police:server:JailPlayer', function(targetSrc, time)
         local src = source
-        if isTargetTooFar(src, targetSrc) then return end
-
-        local player = exports.qbx_core:GetPlayer(src)
-        if not player or player.PlayerData.job.type ~= 'leo' then return end
-        local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
+        local targetPlayer = getJailTarget(src, targetSrc)
         if not targetPlayer then return end
 
         local currentDate = os.date('*t')
