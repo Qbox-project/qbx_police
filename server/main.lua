@@ -412,6 +412,11 @@ AddEventHandler('qbx_core:server:onSetMetaData', function(key, oldValue, value, 
             TriggerClientEvent('police:client:GetCuffed', src, src, false, false)
         end
     end
+    -- MDTs jail players without police:server:JailPlayer, and unlike injail no client event changes this key
+    if key == 'criminalrecord' and type(value) == 'table' and value.hasRecord and not IsUsingXTPrison then
+        local player = exports.qbx_core:GetPlayer(src)
+        if player and (tonumber(player.PlayerData.metadata.injail) or 0) > 0 then releaseCuffs(player) end
+    end
     if not value or key ~= 'ishandcuffed' and key ~= 'isdead' and key ~= 'inlaststand' then return end
     local target = getCarriedPlayer(src)
     if target then stopCarrying(target) end
@@ -569,12 +574,12 @@ else
             currentDate.day = 30
         end
 
+        releaseCuffs(targetPlayer)
         targetPlayer.Functions.SetMetaData('injail', time)
         targetPlayer.Functions.SetMetaData('criminalrecord', {
             hasRecord = true,
             date = currentDate
         })
-        releaseCuffs(targetPlayer)
         stopCarrying(targetPlayer.PlayerData.source)
         if GetResourceState('qbx_prison') == 'started' then
             exports.qbx_prison:JailPlayer(targetPlayer.PlayerData.source, time)
