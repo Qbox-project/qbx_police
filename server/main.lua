@@ -15,6 +15,8 @@ local cuffLockedUntil = {}
 local cuffChanges = {}
 ---@type table<number, number> carriers by the player on their shoulder
 local carriers = {}
+---@type table<number, number> players who last escorted somebody by the player they escorted
+local escorters = {}
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
@@ -342,6 +344,17 @@ local function endCarry(src)
     if target then stopCarrying(target) end
 end
 
+---@param src number escorting or escorted player who leaves
+local function endEscort(src)
+    escorters[src] = nil
+    for target, escorter in pairs(escorters) do
+        if escorter == src then
+            escorters[target] = nil
+            TriggerClientEvent('police:client:GetEscorted', target, src, false)
+        end
+    end
+end
+
 RegisterNetEvent('qbx_police:server:carryEnded', function()
     stopCarrying(source)
 end)
@@ -428,6 +441,7 @@ end)
 
 AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
     endCarry(src)
+    endEscort(src)
     local player = exports.qbx_core:GetPlayer(src)
     if player and player.PlayerData.metadata.ishandcuffed then setCuffed(player, false) end
 end)
@@ -438,6 +452,7 @@ end)
 
 AddEventHandler('playerDropped', function()
     endCarry(source)
+    endEscort(source)
     selfReleaseUntil[source] = nil
     cuffLockedUntil[source] = nil
 end)
@@ -475,6 +490,7 @@ RegisterNetEvent('police:server:EscortPlayer', function(escortSrc)
     if not escortPlayer then return end
 
     if (player.PlayerData.job.type == 'leo' or player.PlayerData.job.type == 'ems') or (escortPlayer.PlayerData.metadata.ishandcuffed or escortPlayer.PlayerData.metadata.isdead or escortPlayer.PlayerData.metadata.inlaststand) then
+        escorters[escortPlayer.PlayerData.source] = player.PlayerData.source
         TriggerClientEvent('police:client:GetEscorted', escortPlayer.PlayerData.source, player.PlayerData.source)
     else
         exports.qbx_core:Notify(src, locale('error.not_cuffed_dead'), 'error')

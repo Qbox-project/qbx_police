@@ -2,6 +2,7 @@ local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local isEscorting = false
 local isCarried = false
+local escorter
 local cuffType = 1
 local cuffChanges = 0
 local cuffAudioBank = 'MICHAEL_EVENT_AMANDA_1'
@@ -301,8 +302,11 @@ RegisterNetEvent('police:client:CuffPlayer', function()
     if isAccepted then handCuffAnimation(isCuffed) end
 end)
 
-RegisterNetEvent('police:client:GetEscorted', function(playerId)
-    if not (QBX.PlayerData.metadata.isdead
+---@param playerId number
+---@param isEscorted? boolean false if the officer leaves, nil to start or stop
+RegisterNetEvent('police:client:GetEscorted', function(playerId, isEscorted)
+    if isEscorted == false and (not IsEscorted or isCarried or escorter ~= playerId) then return end
+    if not IsEscorted and not (QBX.PlayerData.metadata.isdead
             or QBX.PlayerData.metadata.ishandcuffed
             or QBX.PlayerData.metadata.inlaststand)
     then
@@ -311,6 +315,7 @@ RegisterNetEvent('police:client:GetEscorted', function(playerId)
 
     if not IsEscorted then
         IsEscorted = true
+        escorter = playerId
         local dragger = GetPlayerPed(GetPlayerFromServerId(playerId))
         local offset = GetOffsetFromEntityInWorldCoords(dragger, 0.0, 0.45, 0.0)
         SetEntityCoords(cache.ped, offset.x, offset.y, offset.z, true, false, false, false)
