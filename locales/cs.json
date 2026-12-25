@@ -75,6 +75,7 @@
         "cash_confiscated": "Vaše hotovost byla zkonfiskována",
         "searched_success": "Provedli jste prohlídku této osoby",
         "being_searched": "Jste prohledáváni",
+        "no_status": "Na této osobě jste si nevšimli ničeho neobvyklého",
         "cash_found": "Na civilistovi bylo nalezeno $%s",
         "sent_jail_for": "Odsoudili jste osobu do vězení na %s měsíců",
         "fine_received": "Obdrželi jste pokutu ve výši $%s",

@@ -30,6 +30,17 @@ function IsLeoAndOnDuty(player, minGrade)
     end
 end
 
+local function isTargetTooFar(src, targetSrc, maxDistance)
+    maxDistance = maxDistance or 2.5
+    local playerPed = GetPlayerPed(src)
+    local targetPed = GetPlayerPed(targetSrc)
+    local playerCoords = GetEntityCoords(playerPed)
+    local targetCoords = GetEntityCoords(targetPed)
+    if #(playerCoords - targetCoords) > maxDistance then
+        return true
+    end
+end
+
 -- Functions
 local function updateBlips()
     local dutyPlayers = {}
@@ -101,14 +112,19 @@ lib.callback.register('police:server:isPlayerDead', function(_, playerId)
     return player.PlayerData.metadata.isdead
 end)
 
-lib.callback.register('police:GetPlayerStatus', function(_, targetSrc)
+lib.callback.register('police:GetPlayerStatus', function(source, targetSrc)
+    local officer = exports.qbx_core:GetPlayer(source)
+    if not officer or not IsLeoAndOnDuty(officer) then return {} end
     local player = exports.qbx_core:GetPlayer(targetSrc)
-    if not player or not next(playerStatus[targetSrc]) then return {} end
-    local status = playerStatus[targetSrc]
+    if not player or isTargetTooFar(source, targetSrc, 7.5) then return {} end
 
     local statList = {}
+    local status = playerStatus[targetSrc]
+    if type(status) ~= 'table' then return statList end
     for _, statusData in pairs(status) do
-        statList[#statList + 1] = statusData.text
+        if type(statusData) == 'table' and type(statusData.text) == 'string' and (tonumber(statusData.time) or 0) > 0 then
+            statList[#statList + 1] = statusData.text
+        end
     end
 
     return statList
@@ -298,17 +314,6 @@ RegisterNetEvent('qbx_police:server:storeVehicle', function()
     ForgetVehiclePosition(qbx.getVehiclePlate(vehicle))
     exports.qbx_core:DeleteVehicle(vehicle)
 end)
-
-local function isTargetTooFar(src, targetSrc, maxDistance)
-    maxDistance = maxDistance or 2.5
-    local playerPed = GetPlayerPed(src)
-    local targetPed = GetPlayerPed(targetSrc)
-    local playerCoords = GetEntityCoords(playerPed)
-    local targetCoords = GetEntityCoords(targetPed)
-    if #(playerCoords - targetCoords) > maxDistance then
-        return true
-    end
-end
 
 ---@param carrier number
 ---@return number? target

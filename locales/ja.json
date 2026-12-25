@@ -77,6 +77,7 @@
         "cash_confiscated": "現金が没収されました",
         "searched_success": "この人物の所持品検査を完了しました",
         "being_searched": "所持品検査を受けています",
+        "no_status": "この人物に不審な点は見当たりません",
         "cash_found": "市民から $%s 発見しました",
         "sent_jail_for": "その人物を %s ヶ月収監しました",
         "fine_received": "$%s の罰金を受けました",

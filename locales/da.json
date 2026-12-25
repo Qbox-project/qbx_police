@@ -76,6 +76,7 @@
         "cash_confiscated": "Dine kontanter blev konfiskeret",
         "searched_success": "Du har gennemført en søgning på denne person",
         "being_searched": "Du bliver gennemsøgt",
+        "no_status": "Du bemærker ikke noget usædvanligt ved denne person",
         "cash_found": "Fundet $%s på civilisten",
         "sent_jail_for": "Du sendte personen i fængsel i %s måneder",
         "fine_received": "Du har modtaget en bøde på $%s",

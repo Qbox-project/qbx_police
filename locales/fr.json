@@ -72,6 +72,7 @@
         "driving_license_confiscated": "Votre Permis de conduire à été suspendu !",
         "cash_confiscated": "Votre argent à été saisi",
         "being_searched": "Vous êtes fouillé",
+        "no_status": "Vous ne remarquez rien d'inhabituel chez cette personne.",
         "cash_found": "Vous avez trouvé $%s sur le civil.",
         "sent_jail_for": "Vous avez envoyé la personne en prison pour %s mois",
         "fine_received": "Vous avez reçu une amende de $%s",

@@ -72,6 +72,7 @@
         "driving_license_confiscated": "Permisul de conducere ti-a fost confiscat",
         "cash_confiscated": "Ti-au fost confiscati toti banii de pe tine",
         "being_searched": "Esti perchezitionat(a)!",
+        "no_status": "Nu observi nimic neobisnuit la aceasta persoana",
         "cash_found": "S-a gasit suma de $%s pe cetatean",
         "sent_jail_for": "Ai trimis cetateanul la inchisoare pentru %s luni",
         "fine_received": "Ai primit o amenda in valoare de $%s",

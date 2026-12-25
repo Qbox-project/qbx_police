@@ -72,6 +72,7 @@
         "driving_license_confiscated": "Su licencia de conducir ha sido confiscada",
         "cash_confiscated": "Tu efectivo fue confiscado",
         "being_searched": "Estas siendo cacheado",
+        "no_status": "No notas nada inusual en esta persona",
         "cash_found": "Encontraste $%s en el civil",
         "sent_jail_for": "Enviaste a %s %s a prisión por %s meses",
         "fine_received": "You received a fine of $%s",

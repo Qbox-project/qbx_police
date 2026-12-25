@@ -74,6 +74,7 @@
         "driving_license_confiscated": "Dein Führerschein wurde Konfisziert!",
         "cash_confiscated": "Dein Geld wurde konfisziert",
         "being_searched": "Du wirst gerade durchsucht",
+        "no_status": "Dir fällt an dieser Person nichts Ungewöhnliches auf",
         "searched_success": "Du hast die Durchsuchung der Person durchgeführt",
         "cash_found": "Dieser Bürger hat €%s Bargeld in seiner Tasche",
         "sent_jail_for": "Du hast die Person für %s Monate inhaftiert",

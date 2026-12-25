@@ -406,14 +406,18 @@ RegisterNetEvent('police:client:ImpoundVehicle', function(fullImpound, price)
 end)
 
 RegisterNetEvent('police:client:CheckStatus', function()
-    if QBX.PlayerData.job.type ~= 'leo' then return end
+    if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then
+        return exports.qbx_core:Notify(locale('error.on_duty_police_only'), 'error')
+    end
 
     local playerId = lib.getClosestPlayer(GetEntityCoords(cache.ped), 5.0, false)
     if not playerId then
         return exports.qbx_core:Notify(locale('error.none_nearby'), 'error')
     end
     local result = lib.callback.await('police:GetPlayerStatus', false, GetPlayerServerId(playerId))
-    if not next(result) then return end
+    if not result or not next(result) then
+        return exports.qbx_core:Notify(locale('info.no_status'), 'inform')
+    end
     for _, v in pairs(result) do
         exports.qbx_core:Notify(v, 'success')
     end
