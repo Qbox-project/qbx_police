@@ -23,6 +23,8 @@ local carriers = {}
 local escorters = {}
 ---@type table<number, { target: number, endsAt: number }> robberies in progress by the robber
 local robberies = {}
+---@type table<number, true> players who respawned in this tick
+local respawned = {}
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
@@ -486,7 +488,16 @@ AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
 end)
 
 AddEventHandler('qbx_medical:server:playerRespawned', function(src)
+    respawned[src] = true
+    Wait(0) -- a refusal is announced right after this event
+    if not respawned[src] then return end
+
+    respawned[src] = nil
     releaseCuffs(exports.qbx_core:GetPlayer(src))
+end)
+
+AddEventHandler('qbx_medical:server:respawnRefused', function(src)
+    respawned[src] = nil
 end)
 
 AddEventHandler('playerDropped', function()
