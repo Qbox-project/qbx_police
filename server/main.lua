@@ -994,8 +994,8 @@ RegisterNetEvent('evidence:server:AddCasingToInventory', function(casingId, casi
     local serialNumber = casingInfo.serie
     local metadata = {}
     metadata.type = 'Casing Evidence'
-    metadata.description = 'Ammo Type: ' .. ammoType
-    metadata.description = metadata.description .. '\n\nSerial #: ' .. serialNumber
+    metadata.description = ammoType and 'Ammo Type: ' .. ammoType .. '\n\n' or ''
+    metadata.description = metadata.description .. 'Serial #: ' .. serialNumber
     metadata.description = metadata.description .. '\n\nCollected By: ' .. playerName
     metadata.description = metadata.description .. '\n\nCollected At: ' .. streetName
     if not exports.ox_inventory:RemoveItem(src, 'empty_evidence_bag', 1) then
