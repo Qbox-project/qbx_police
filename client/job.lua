@@ -68,6 +68,7 @@ local function takeOutImpound(vehicle)
     if not coords then return end
 
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, vehicle.vehicle, coords, vehicle.plate, true, vehicle.id)
+    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
 
     local veh = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
@@ -96,6 +97,7 @@ local function takeOutVehicle(vehicleInfo)
     end
     local plate = sharedConfig.policePlatePrefix..lib.string.random(pattern):upper()
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, vehicleInfo, coords, plate, true)
+    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
 
     local veh = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
@@ -206,6 +208,7 @@ local function spawnHelicopter()
     local plyCoords = GetEntityCoords(cache.ped)
     local coords = vec4(plyCoords.x, plyCoords.y, plyCoords.z, GetEntityHeading(cache.ped))
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, config.policeHelicopter, coords, 'ZULU'..lib.string.random('1111'), true)
+    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
     local heli = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
             return NetToVeh(netId)

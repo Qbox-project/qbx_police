@@ -13,6 +13,7 @@
         "vehicle_cuff": "Você não pode algemar alguém em um veículo",
         "no_cuff": "Você não tem algemas com você",
         "no_impound": "Não há veículos apreendidos",
+        "vehicle_unavailable": "Este veículo não pode ser retirado agora",
         "no_spikestripe": "Não é possível colocar mais tiras de espinhos",
         "error_license_type": "Tipo de licença inválido",
         "rank_license": "Você não tem um cargo alto o suficiente para conceder uma licença",

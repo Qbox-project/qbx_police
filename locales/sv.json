@@ -13,6 +13,7 @@
         "vehicle_cuff": "Du kan inte sätta handfängsel på någon i ett fordon",
         "no_cuff": "Du har inga handfängsel på dig",
         "no_impound": "Det finns inga beslagtagna fordon",
+        "vehicle_unavailable": "Det här fordonet kan inte hämtas ut just nu",
         "no_spikestripe": "Kan inte placera fler spikmatta",
         "error_license_type": "Ogiltig licenstyp",
         "rank_license": "Du har inte tillräckligt hög rang för att utfärda en licens",

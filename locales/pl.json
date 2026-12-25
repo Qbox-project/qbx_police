@@ -13,6 +13,7 @@
         "vehicle_cuff": "Nie możesz zakładać kajdanek komuś w pojeździe",
         "no_cuff": "Nie masz przy sobie kajdanek",
         "no_impound": "Nie ma pojazdów w areszcie",
+        "vehicle_unavailable": "Tego pojazdu nie można teraz wyprowadzić",
         "no_spikestripe": "Nie można już umieścić kolczatek",
         "error_license_type": "Nieprawidłowy typ pozwolenia",
         "rank_license": "Nie masz wystarczająco wysokiej rangi, aby przyznać pozwolenie",

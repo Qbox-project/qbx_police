@@ -13,6 +13,7 @@
         "vehicle_cuff": "Je kunt iemand in een voertuig niet boeien",
         "no_cuff": "Je hebt geen handboeien bij je",
         "no_impound": "Er zijn geen in beslag genomen voertuigen",
+        "vehicle_unavailable": "Dit voertuig kan nu niet worden opgehaald",
         "no_spikestripe": "Kan geen spijkerstrips meer plaatsen",
         "error_license_type": "Ongeldig licentietype",
         "rank_license": "U bent niet hoog genoeg in rang om een ​​licentie te verlenen",

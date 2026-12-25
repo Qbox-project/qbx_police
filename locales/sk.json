@@ -12,6 +12,7 @@
         "vehicle_cuff": "Nemôžete pripútať niekoho, kto je vo vozidle",
         "no_cuff": "Nemáš pri sebe putá",
         "no_impound": "Nenašli sa žiadne odtiahnuté vozidlá",
+        "vehicle_unavailable": "Toto vozidlo sa teraz nedá vyzdvihnúť",
         "no_spikestripe": "Nie je možné umiestniť ďalšie pásiky s hrotmi",
         "error_license_type": "Neplatný typ licencie",
         "rank_license": "Nemáte dostatočne vysokú hodnosť na udelenie licencie",

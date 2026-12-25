@@ -13,6 +13,7 @@
         "vehicle_cuff": "車内の人物に手錠をかけることはできません",
         "no_cuff": "手錠を持っていません",
         "no_impound": "押収された車両はありません",
+        "vehicle_unavailable": "この車両は現在出庫できません",
         "no_spikestripe": "これ以上スパイクストリップを設置できません",
         "error_license_type": "無効なライセンスタイプです",
         "rank_license": "ライセンスを付与するための十分なランクがありません",

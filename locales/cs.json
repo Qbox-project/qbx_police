@@ -12,6 +12,7 @@
         "vehicle_cuff": "Nemůžete spoutat někoho ve vozidle",
         "no_cuff": "Nemáte u sebe pouta",
         "no_impound": "Nejsou žádná zabavená vozidla",
+        "vehicle_unavailable": "Toto vozidlo teď nelze vyzvednout",
         "no_spikestripe": "Nelze umístit další hřebíky",
         "error_license_type": "Neplatný typ licence",
         "rank_license": "Nemáte dostatečně vysokou hodnost k udělení licence",
