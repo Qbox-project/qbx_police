@@ -944,15 +944,32 @@ RegisterNetEvent('evidence:server:AddCasingToInventory', function(casingId, casi
 end)
 
 RegisterNetEvent('police:server:showFingerprint', function(playerId)
-    TriggerClientEvent('police:client:showFingerprint', playerId, source)
-    TriggerClientEvent('police:client:showFingerprint', source, playerId)
+    local src = source
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
+    if type(playerId) ~= 'number' or not exports.qbx_core:GetPlayer(playerId) or isTargetTooFar(src, playerId, 5.0) then
+        return exports.qbx_core:Notify(src, locale('error.none_nearby'), 'error')
+    end
+
+    TriggerClientEvent('police:client:showFingerprint', playerId, src)
+    TriggerClientEvent('police:client:showFingerprint', src, playerId)
 end)
 
 RegisterNetEvent('police:server:showFingerprintId', function(sessionId)
-    local player = exports.qbx_core:GetPlayer(source)
+    local src = source
+    local player = exports.qbx_core:GetPlayer(src)
+    local otherPlayer = type(sessionId) == 'number' and exports.qbx_core:GetPlayer(sessionId)
+    if not player then return end
+    if not otherPlayer or not IsLeoAndOnDuty(player) and not IsLeoAndOnDuty(otherPlayer) or isTargetTooFar(src, sessionId, 5.0) then
+        return exports.qbx_core:Notify(src, locale('error.none_nearby'), 'error')
+    end
+
     local fid = player.PlayerData.metadata.fingerprint
     TriggerClientEvent('police:client:showFingerprintId', sessionId, fid)
-    TriggerClientEvent('police:client:showFingerprintId', source, fid)
+    TriggerClientEvent('police:client:showFingerprintId', src, fid)
 end)
 
 RegisterNetEvent('police:server:SetTracker', function(targetId)
