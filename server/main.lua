@@ -666,6 +666,7 @@ RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, bo
 
         if not fullImpound then
             ImpoundWithPrice(price, body, engine, fuel, plate, vehicleDamage)
+            ForgetVehiclePosition(plate)
             exports.qbx_core:Notify(src, locale('info.vehicle_taken_depot', price), 'inform')
         else
             ImpoundForever(body, engine, fuel, plate, vehicleDamage)
@@ -673,7 +674,7 @@ RegisterNetEvent('police:server:Impound', function(plate, fullImpound, price, bo
         end
     end
 
-    DeleteEntity(vehicle)
+    exports.qbx_core:DeleteVehicle(vehicle)
 end)
 
 RegisterNetEvent('evidence:server:UpdateStatus', function(data)

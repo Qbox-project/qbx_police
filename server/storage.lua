@@ -35,6 +35,13 @@ local function mergeDamage(plate, damage)
     return json.encode(properties)
 end
 
+---Full vehicle persistence spawns every vehicle that is out at its saved position when the server starts.
+---@param plate string
+function ForgetVehiclePosition(plate)
+    if GetConvar('qbx:vehiclePersistenceType', 'semi') ~= 'full' then return end
+    MySQL.update('UPDATE player_vehicles SET coords = NULL WHERE plate = ?', {plate})
+end
+
 function ImpoundWithPrice(price, body, engine, fuel, plate, damage)
     MySQL.query('UPDATE player_vehicles SET state = 0, depotprice = @price, body = @body, engine = @engine, fuel = @fuel, mods = @mods WHERE plate = @plate', {
         price = price,
