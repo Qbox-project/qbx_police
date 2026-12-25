@@ -11,6 +11,8 @@ local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
 local selfReleaseUntil = {}
 ---@type table<number, number> keeps two officers who act at once from undoing each other
 local cuffLockedUntil = {}
+---@type table<number, true> players whose cuffs this resource is changing right now
+local cuffChanges = {}
 ---@type table<number, number> carriers by the player on their shoulder
 local carriers = {}
 Plates = {}
@@ -347,11 +349,14 @@ end)
 ---@param player Player
 ---@param isCuffed boolean
 local function setCuffed(player, isCuffed)
+    local src = player.PlayerData.source
     if not isCuffed then
-        selfReleaseUntil[player.PlayerData.source] = nil
-        cuffLockedUntil[player.PlayerData.source] = nil
+        selfReleaseUntil[src] = nil
+        cuffLockedUntil[src] = nil
     end
+    cuffChanges[src] = true
     player.Functions.SetMetaData('ishandcuffed', isCuffed)
+    cuffChanges[src] = nil
 end
 
 ---@param player? Player
@@ -398,8 +403,15 @@ RegisterNetEvent('police:server:SetHandcuffStatus', function(isHandcuffed)
     setOwnCuffs(source, isHandcuffed)
 end)
 
-AddEventHandler('qbx_core:server:onSetMetaData', function(key, _, value, src)
-    if key == 'ishandcuffed' then Player(src).state.invBusy = value end
+AddEventHandler('qbx_core:server:onSetMetaData', function(key, oldValue, value, src)
+    if key == 'ishandcuffed' then
+        Player(src).state.invBusy = value
+        if oldValue and not value and not cuffChanges[src] then
+            selfReleaseUntil[src] = nil
+            cuffLockedUntil[src] = nil
+            TriggerClientEvent('police:client:GetCuffed', src, src, false, false)
+        end
+    end
     if not value or key ~= 'ishandcuffed' and key ~= 'isdead' and key ~= 'inlaststand' then return end
     local target = getCarriedPlayer(src)
     if target then stopCarrying(target) end
