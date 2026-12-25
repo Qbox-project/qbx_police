@@ -351,7 +351,7 @@ lib.addCommand('ankletlocation', {
     if not target.PlayerData.metadata.tracker then
         return exports.qbx_core:Notify(source, locale('error.no_anklet'), 'error')
     end
-    TriggerClientEvent('police:client:SendTrackerLocation', target.PlayerData.source, source)
+    SendTrackerLocation(target, source)
 end)
 
 lib.addCommand('takedna', {
