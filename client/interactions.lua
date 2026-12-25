@@ -383,6 +383,13 @@ RegisterNetEvent('police:client:GetKidnappedDragger', function(_, shouldCarry)
     TriggerEvent('qb-kidnapping:client:SetKidnapping', isEscorting)
 end)
 
+local function releaseFromCuffs()
+    IsEscorted = false
+    TriggerEvent('hospital:client:isEscorted', IsEscorted)
+    DetachEntity(cache.ped, true, false)
+    ClearPedTasksImmediately(cache.ped)
+end
+
 ---@param playerId number
 ---@param isSoftcuff? boolean
 ---@param isCuffed? boolean decided by the server, nil if another resource triggers the event
@@ -409,7 +416,7 @@ RegisterNetEvent('police:client:GetCuffed', function(playerId, isSoftcuff, isCuf
                 local isSuccess = lib.skillCheck(config.breakCuffsDifficulty, config.breakCuffsKeys)
                 if cuffChange ~= cuffChanges then return end
                 if isSuccess and lib.callback.await('qbx_police:server:setOwnCuffs', false, false) then
-                    ClearPedTasksImmediately(cache.ped)
+                    releaseFromCuffs()
                     exports.qbx_core:Notify(locale('success.escapedcuff'), 'success')
                     return
                 end
@@ -419,10 +426,7 @@ RegisterNetEvent('police:client:GetCuffed', function(playerId, isSoftcuff, isCuf
         end
         getCuffedAnimation(playerId)
     else
-        IsEscorted = false
-        TriggerEvent('hospital:client:isEscorted', IsEscorted)
-        DetachEntity(cache.ped, true, false)
-        ClearPedTasksImmediately(cache.ped)
+        releaseFromCuffs()
         playCuffSound('Uncuff')
         exports.qbx_core:Notify(locale('success.uncuffed'), 'success')
     end
