@@ -223,8 +223,8 @@ end)
 
 local function isPoliceForcePresent()
     local players = exports.qbx_core:GetQBPlayers()
-    for i = 1, #players do
-        local job = players[i].PlayerData.job
+    for _, player in pairs(players) do
+        local job = player.PlayerData.job
         if job.type == 'leo' and job.grade.level >= 2 then
             return true
         end
@@ -615,16 +615,16 @@ RegisterNetEvent('police:server:FlaggedPlateTriggered', function(radar, plate, s
     if not src then return end
     local coords = GetEntityCoords(GetPlayerPed(src))
     local players = exports.qbx_core:GetQBPlayers()
-    for i = 1, #players do
-        if IsLeoAndOnDuty(players[i]) then
+    for officerSrc, player in pairs(players) do
+        if IsLeoAndOnDuty(player) then
             local alertData = {
                 title = locale('info.new_call'),
                 coords = coords,
                 description = locale(
                     'info.plate_triggered', plate, street, radar)
             }
-            TriggerClientEvent('qb-phone:client:addPoliceAlert', i, alertData)
-            TriggerClientEvent('police:client:policeAlert', i, coords, locale('info.plate_triggered_blip', radar))
+            TriggerClientEvent('qb-phone:client:addPoliceAlert', officerSrc, alertData)
+            TriggerClientEvent('police:client:policeAlert', officerSrc, coords, locale('info.plate_triggered_blip', radar))
         end
     end
 end)
@@ -854,8 +854,8 @@ RegisterNetEvent('police:server:UpdateCurrentCops', function()
     local players = exports.qbx_core:GetQBPlayers()
     if updatingCops then return end
     updatingCops = true
-    for i = 1, #players do
-        if IsLeoAndOnDuty(players[i]) then
+    for _, player in pairs(players) do
+        if IsLeoAndOnDuty(player) then
             amount += 1
         end
     end

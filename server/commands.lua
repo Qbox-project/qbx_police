@@ -391,11 +391,11 @@ lib.addCommand('911p', {
     local ped = GetPlayerPed(source)
     local coords = GetEntityCoords(ped)
     local players = exports.qbx_core:GetQBPlayers()
-    for i = 1, #players do
-        if IsLeoAndOnDuty(players[i]) then
+    for officerSrc, player in pairs(players) do
+        if IsLeoAndOnDuty(player) then
             local alertData = {title = locale('commands.emergency_call'), coords = {x = coords.x, y = coords.y, z = coords.z}, description = message}
-            TriggerClientEvent('qb-phone:client:addPoliceAlert', players[i].PlayerData.source, alertData)
-            TriggerClientEvent('police:client:policeAlert', players[i].PlayerData.source, coords, message)
+            TriggerClientEvent('qb-phone:client:addPoliceAlert', officerSrc, alertData)
+            TriggerClientEvent('police:client:policeAlert', officerSrc, coords, message)
         end
     end
 end)
