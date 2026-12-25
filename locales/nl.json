@@ -77,6 +77,7 @@
         "cash_confiscated": "Uw contant geld is in beslag genomen",
         "searched_success": "U heeft een zoekopdracht naar deze persoon voltooid",
         "being_searched": "Je wordt gefouilleerd",
+        "no_status": "Je merkt niets ongewoons op aan deze persoon",
         "cash_found": "Ik heb $%s gevonden op de burger",
         "sent_jail_for": "Je hebt die persoon voor %s maanden naar de gevangenis gestuurd",
         "fine_received": "U heeft een boete ontvangen van $%s",

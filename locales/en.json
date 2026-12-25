@@ -84,6 +84,7 @@
     "cash_confiscated": "Your cash was confiscated",
     "searched_success": "You completed a search on this person",
     "being_searched": "You are being searched",
+    "no_status": "You notice nothing unusual about this person",
     "cash_found": "Found $%s on the civilian",
     "sent_jail_for": "You sent the person to prison for %s months",
     "fine_received": "You received a fine of $%s",

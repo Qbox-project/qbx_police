@@ -77,6 +77,7 @@
         "cash_confiscated": "Paranız el konuldu",
         "searched_success": "Bu kişi üzerinde arama tamamlandı",
         "being_searched": "Aranıyorsunuz",
+        "no_status": "Bu kişide olağandışı bir şey fark etmediniz",
         "cash_found": "Sivil üzerinde $%s bulundu",
         "sent_jail_for": "Kişiyi %s ay hapishaneye gönderdiniz",
         "fine_received": "$%s ceza aldınız",

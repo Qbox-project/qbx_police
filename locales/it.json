@@ -71,6 +71,7 @@
         "driving_license_confiscated": "La tua licenza di guida è stata confiscata",
         "cash_confiscated": "Il tuo denaro è stato confiscato",
         "being_searched": "Ti stanno perquisendo",
+        "no_status": "Non noti nulla di insolito in questa persona",
         "cash_found": "Trovati $%s sul civile",
         "sent_jail_for": "Hai mandato la persona in prigione per %s mesi",
         "fine_received": "Hai ricevuto una multa di $%s",

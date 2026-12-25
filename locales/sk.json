@@ -71,6 +71,7 @@
         "driving_license_confiscated": "Váš vodičský preukaz bol zadržaný",
         "cash_confiscated": "Vaša hotovosť bola zabavená",
         "being_searched": "Ste prehľadavný",
+        "no_status": "Na tejto osobe ste si nevšimli nič nezvyčajné",
         "cash_found": "Nájdených $%s u osoby",
         "sent_jail_for": "Poslal si osobu do väzenia na %s mesiac/e",
         "fine_received": "Dostali ste pokutu za $%s",

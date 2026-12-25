@@ -77,6 +77,7 @@
         "cash_confiscated": "O teu dinheiro foi confiscado",
         "searched_success": "Concluiste uma busca nesta pessoa",
         "being_searched": "Estás a ser revistado",
+        "no_status": "Não notas nada de invulgar nesta pessoa",
         "cash_found": "Encontrados €%s no civil",
         "sent_jail_for": "Enviaste a pessoa para a prisão por %s meses",
         "fine_received": "Recebeste uma multa de €%s",

@@ -77,6 +77,7 @@
         "cash_confiscated": "Twoje pieniądze zostały skonfiskowane",
         "searched_success": "Przeprowadzono rewizję tej osoby",
         "being_searched": "Jesteś przeszukiwany",
+        "no_status": "Nie zauważasz niczego niezwykłego u tej osoby",
         "cash_found": "Znaleziono $%s u obywatela",
         "sent_jail_for": "Wysłano osobę do więzienia na %s miesięcy",
         "fine_received": "Otrzymano mandat w wysokości $%s",

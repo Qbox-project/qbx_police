@@ -72,6 +72,7 @@
         "driving_license_confiscated": "تمت مصادرة رخصة قيادتك",
         "cash_confiscated": "تمت مصادرة أموالك",
         "being_searched": "يتم تفتيشك",
+        "no_status": "لا تلاحظ شيئًا غير عادي على هذا الشخص",
         "cash_found": "$%s وجدت",
         "sent_jail_for": "شهر %s تم ارسالك لسجن لمدة",
         "fine_received": "$%s لقد تلقيت غرامة قدرها",

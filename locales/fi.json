@@ -72,6 +72,7 @@
         "driving_license_confiscated": "Ajokorttisi on takavarikoitu",
         "cash_confiscated": "Rahasi takavarikoitiin",
         "being_searched": "Sinun taskut tutkintaan",
+        "no_status": "Et huomaa tässä henkilössä mitään poikkeavaa",
         "cash_found": "Taskuista löytyi $%s",
         "sent_jail_for": "Sinut on laitettu vankilaan %s kuukaudeksi",
         "fine_received": "Olet saanut sakon $%s",
