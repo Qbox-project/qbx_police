@@ -9,6 +9,15 @@ local inHelicopter = false
 local inImpound = false
 local inGarage = false
 local inPrompt = false
+local promptId = 0
+local currentZone
+
+local function resumePrompt(id)
+    if not inPrompt or (id and id ~= promptId) or not QBX.PlayerData.job then return end
+    if currentZone:contains(GetEntityCoords(cache.ped)) then
+        currentZone:onEnter()
+    end
+end
 
 local function openFingerprintUi()
     SendNUIMessage({
@@ -67,8 +76,12 @@ local function takeOutImpound(vehicle)
     local coords = sharedConfig.locations.impound[currentGarage]
     if not coords then return end
 
+    local id = promptId
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, vehicle.vehicle, coords, vehicle.plate, true, vehicle.id)
-    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
+    if not netId then
+        resumePrompt(id)
+        return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error')
+    end
 
     local veh = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
@@ -96,8 +109,12 @@ local function takeOutVehicle(vehicleInfo)
         pattern = pattern..'1'
     end
     local plate = sharedConfig.policePlatePrefix..lib.string.random(pattern):upper()
+    local id = promptId
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, vehicleInfo, coords, plate, true)
-    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
+    if not netId then
+        resumePrompt(id)
+        return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error')
+    end
 
     local veh = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
@@ -144,6 +161,7 @@ local function openGarageMenu()
         id = 'vehicleMenu',
         title = locale('menu.garage_title'),
         options = options,
+        onExit = resumePrompt,
     })
     lib.showContext('vehicleMenu')
 end
@@ -176,7 +194,8 @@ local function openImpoundMenu()
     lib.registerContext({
         id = 'impoundMenu',
         title = locale('menu.impound'),
-        options = options
+        options = options,
+        onExit = resumePrompt,
     })
     lib.showContext('impoundMenu')
 end
@@ -185,8 +204,12 @@ local function spawnHelicopter()
     if not inHelicopter then return end
     local plyCoords = GetEntityCoords(cache.ped)
     local coords = vec4(plyCoords.x, plyCoords.y, plyCoords.z, GetEntityHeading(cache.ped))
+    local id = promptId
     local netId = lib.callback.await('qbx_policejob:server:spawnVehicle', false, config.policeHelicopter, coords, 'ZULU'..lib.string.random('1111'), true)
-    if not netId then return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error') end
+    if not netId then
+        resumePrompt(id)
+        return exports.qbx_core:Notify(locale('error.vehicle_unavailable'), 'error')
+    end
     local heli = lib.waitFor(function()
         if NetworkDoesEntityExistWithNetworkId(netId) then
             return NetToVeh(netId)
@@ -203,62 +226,84 @@ local function scanFingerprint()
     if not inFingerprint then return end
     local playerId = lib.getClosestPlayer(GetEntityCoords(cache.ped), 2.5, false)
     if not playerId then
+        resumePrompt()
         return exports.qbx_core:Notify(locale('error.none_nearby'), 'error')
     end
     TriggerServerEvent('police:server:showFingerprint', GetPlayerServerId(playerId))
 end
 
-local function uiPrompt(promptType, id)
+local function storeVehicle()
+    local id = promptId
+    TriggerServerEvent('qbx_police:server:storeVehicle')
+    while inPrompt and cache.vehicle do Wait(100) end
+    Wait(1000)
+    resumePrompt(id)
+end
+
+local function switchDuty()
+    local id = promptId
+    local onDuty = QBX.PlayerData.job?.onduty
+    ToggleDuty()
+    while inPrompt and QBX.PlayerData.job?.onduty == onDuty do Wait(100) end
+    Wait(1000)
+    resumePrompt(id)
+end
+
+---@param zone CZone
+---@param promptType string
+---@param id? integer
+local function uiPrompt(zone, promptType, id)
     if QBX.PlayerData.job.type ~= 'leo' then return end
+    promptId += 1
+    currentZone = zone
+    local currentPrompt = promptId
+    local vehicle = cache.vehicle
     CreateThread(function()
-        while inPrompt do
+        while inPrompt and currentPrompt == promptId do
             Wait(0)
+            if cache.vehicle ~= vehicle then
+                lib.hideTextUI()
+                return resumePrompt()
+            end
             if IsControlJustReleased(0, 38) then
                 if promptType == 'duty' then
-                    ToggleDuty()
                     lib.hideTextUI()
+                    switchDuty()
                     break
                 elseif promptType == 'garage' then
                     if not inGarage then return end
+                    lib.hideTextUI()
                     if cache.vehicle then
-                        TriggerServerEvent('qbx_police:server:storeVehicle')
-                        lib.hideTextUI()
-                        break
+                        storeVehicle()
                     else
                         openGarageMenu()
-                        lib.hideTextUI()
-                        break
                     end
+                    break
                 elseif promptType == 'impound' then
                     if not inImpound then return end
+                    lib.hideTextUI()
                     if cache.vehicle then
-                        TriggerServerEvent('qbx_police:server:storeVehicle')
-                        lib.hideTextUI()
-                        break
+                        storeVehicle()
                     else
                         openImpoundMenu()
-                        lib.hideTextUI()
-                        break
                     end
+                    break
                 elseif promptType == 'heli' then
                     if not inHelicopter then return end
+                    lib.hideTextUI()
                     if cache.vehicle then
-                        TriggerServerEvent('qbx_police:server:storeVehicle')
-                        lib.hideTextUI()
-                        break
+                        storeVehicle()
                     else
                         spawnHelicopter()
-                        lib.hideTextUI()
-                        break
                     end
+                    break
                 elseif promptType == 'fingerprint' then
-                    scanFingerprint()
                     lib.hideTextUI()
+                    scanFingerprint()
                     break
                 elseif promptType == 'trash' then
                     if not inTrash then return end
                     exports.ox_inventory:openInventory('stash', ('policetrash_%s'):format(id))
-                    break
                 elseif promptType == 'stash' then
                     if not inStash then return end
                     exports.ox_inventory:openInventory('stash', {id = 'policelocker'})
@@ -271,6 +316,7 @@ end
 
 RegisterNUICallback('closeFingerprint', function(_, cb)
     SetNuiFocus(false, false)
+    resumePrompt()
     cb('ok')
 end)
 
@@ -426,11 +472,11 @@ else
             size = vec3(2, 2, 2),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' then return end
                 inPrompt = true
                 lib.showTextUI(locale(QBX.PlayerData.job.onduty and 'info.off_duty' or 'info.on_duty'))
-                uiPrompt('duty')
+                uiPrompt(self, 'duty')
             end,
             onExit = function()
                 inPrompt = false
@@ -448,12 +494,12 @@ CreateThread(function()
             size = vec3(2, 2, 2),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then return end
                 inTrash = true
                 inPrompt = true
                 lib.showTextUI(locale('info.trash_enter'))
-                uiPrompt('trash', i)
+                uiPrompt(self, 'trash', i)
             end,
             onExit = function()
                 inTrash = false
@@ -470,12 +516,12 @@ CreateThread(function()
             size = vec3(2, 2, 2),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then return end
                 inFingerprint = true
                 inPrompt = true
                 lib.showTextUI(locale('info.scan_fingerprint'))
-                uiPrompt('fingerprint')
+                uiPrompt(self, 'fingerprint')
             end,
             onExit = function()
                 inFingerprint = false
@@ -492,11 +538,11 @@ CreateThread(function()
             size = vec3(4, 4, 4),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then return end
                 inHelicopter = true
                 inPrompt = true
-                uiPrompt('heli')
+                uiPrompt(self, 'heli')
                 lib.showTextUI(locale(cache.vehicle and 'info.store_heli' or 'info.take_heli'))
             end,
             onExit = function()
@@ -514,13 +560,13 @@ CreateThread(function()
             size = vec3(2, 2, 2),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then return end
                 inImpound = true
                 inPrompt = true
                 currentGarage = i
                 lib.showTextUI(locale(cache.vehicle and 'info.impound_veh' or 'menu.pol_impound'))
-                uiPrompt('impound')
+                uiPrompt(self, 'impound')
             end,
             onExit = function()
                 inImpound = false
@@ -538,13 +584,13 @@ CreateThread(function()
             size = vec3(2, 2, 2),
             rotation = 0.0,
             debug = config.polyDebug,
-            onEnter = function()
+            onEnter = function(self)
                 if QBX.PlayerData.job.type ~= 'leo' or not QBX.PlayerData.job.onduty then return end
                 inGarage = true
                 inPrompt = true
                 currentGarage = i
                 lib.showTextUI(locale(cache.vehicle and 'info.store_veh' or 'info.grab_veh'))
-                uiPrompt('garage')
+                uiPrompt(self, 'garage')
             end,
             onExit = function()
                 inGarage = false
