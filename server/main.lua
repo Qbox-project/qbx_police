@@ -734,8 +734,21 @@ RegisterNetEvent('police:server:SeizeCash', function(targetSrc)
     if not targetPlayer then return end
 
     local moneyAmount = targetPlayer.PlayerData.money.cash
-    if not targetPlayer.Functions.RemoveMoney('cash', moneyAmount, 'police-cash-seized') then return end
-    player.Functions.AddItem('moneybag', 1, false, { cash = moneyAmount })
+    local hasBag, reason = player.Functions.AddItem('moneybag', 1, false, { cash = moneyAmount })
+    if not hasBag then
+        if reason == 'inventory_full' then
+            return exports.qbx_core:Notify(src, locale('error.no_money_bag_space'), 'error')
+        end
+
+        lib.print.error(("Could not add the item 'moneybag' (%s), does it exist in ox_inventory/data/items.lua?"):format(reason))
+        return exports.qbx_core:Notify(src, locale('error.seize_cash_failed'), 'error')
+    end
+
+    if not targetPlayer.Functions.RemoveMoney('cash', moneyAmount, 'police-cash-seized') then
+        exports.ox_inventory:RemoveItem(src, 'moneybag', 1, { cash = moneyAmount }, nil, nil, false)
+        return exports.qbx_core:Notify(src, locale('error.seize_cash_failed'), 'error')
+    end
+
     exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.cash_confiscated'), 'inform')
 end)
 

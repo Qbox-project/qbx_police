@@ -33,7 +33,9 @@
         "player_not_found": "Joueur introuvable",
         "insufficient_funds": "Le joueur n'a pas assez d'argent",
         "invalid_fine": "Les informations de l'amende ne sont pas valides",
-        "fine_payment_failed": "Le paiement de l'amende a échoué, le citoyen a été remboursé"
+        "fine_payment_failed": "Le paiement de l'amende a échoué, le citoyen a été remboursé",
+        "no_money_bag_space": "Vous n'avez pas assez de place pour un sac d'argent",
+        "seize_cash_failed": "L'argent n'a pas pu être saisi"
     },
     "success": {
         "uncuffed": "Vous avez été démenotté!",

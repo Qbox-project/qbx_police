@@ -33,7 +33,9 @@
         "player_not_found": "Spilleren blev ikke fundet",
         "insufficient_funds": "Spilleren har ikke penge nok",
         "invalid_fine": "Ugyldige bødeoplysninger",
-        "fine_payment_failed": "Betalingen af bøden mislykkedes, og borgeren fik pengene tilbage"
+        "fine_payment_failed": "Betalingen af bøden mislykkedes, og borgeren fik pengene tilbage",
+        "no_money_bag_space": "Du har ikke plads nok til en pengepose",
+        "seize_cash_failed": "Kontanterne kunne ikke beslaglægges"
     },
     "success": {
         "uncuffed": "Du er blevet løsnet fra håndjern",

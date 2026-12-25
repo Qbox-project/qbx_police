@@ -33,7 +33,9 @@
         "player_not_found": "Jogador não encontrado",
         "insufficient_funds": "O jogador não tem saldo suficiente",
         "invalid_fine": "Dados da multa inválidos",
-        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado"
+        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado",
+        "no_money_bag_space": "Você não tem espaço suficiente para uma bolsa de dinheiro",
+        "seize_cash_failed": "Não foi possível confiscar o dinheiro"
     },
     "success": {
         "uncuffed": "Você foi desvinculado das algemas",

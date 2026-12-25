@@ -33,7 +33,9 @@
         "player_not_found": "Jucatorul nu a fost gasit",
         "insufficient_funds": "Jucatorul nu are destui bani",
         "invalid_fine": "Datele amenzii nu sunt valide",
-        "fine_payment_failed": "Plata amenzii a esuat, iar cetateanul si-a primit banii inapoi"
+        "fine_payment_failed": "Plata amenzii a esuat, iar cetateanul si-a primit banii inapoi",
+        "no_money_bag_space": "Nu ai destul spatiu pentru o punga cu bani",
+        "seize_cash_failed": "Banii nu au putut fi confiscati"
     },
     "success": {
         "uncuffed": "Ti-au fost scoase catusele",

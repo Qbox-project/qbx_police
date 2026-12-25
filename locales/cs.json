@@ -33,7 +33,9 @@
         "player_not_found": "Hráč nenalezen",
         "insufficient_funds": "Hráč nemá dostatek peněz",
         "invalid_fine": "Neplatné údaje o pokutě",
-        "fine_payment_failed": "Platba pokuty selhala, občanovi byly peníze vráceny"
+        "fine_payment_failed": "Platba pokuty selhala, občanovi byly peníze vráceny",
+        "no_money_bag_space": "Nemáte dostatek místa na tašku s penězi",
+        "seize_cash_failed": "Hotovost se nepodařilo zabavit"
     },
     "success": {
         "uncuffed": "Byli jste odspoutáni",

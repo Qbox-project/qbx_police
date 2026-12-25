@@ -33,7 +33,9 @@
         "player_not_found": "Spieler nicht gefunden",
         "insufficient_funds": "Die Person hat nicht genug Geld",
         "invalid_fine": "Ungültige Angaben zum Bußgeld",
-        "fine_payment_failed": "Die Zahlung des Bußgelds ist fehlgeschlagen, der Bürger hat sein Geld zurückerhalten"
+        "fine_payment_failed": "Die Zahlung des Bußgelds ist fehlgeschlagen, der Bürger hat sein Geld zurückerhalten",
+        "no_money_bag_space": "Du hast nicht genug Platz für einen Geldsack",
+        "seize_cash_failed": "Das Bargeld konnte nicht beschlagnahmt werden"
     },
     "success": {
         "uncuffed": "Du wurdest gefesselt",

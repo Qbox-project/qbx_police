@@ -33,7 +33,9 @@
         "player_not_found": "Speler niet gevonden",
         "insufficient_funds": "De speler heeft niet genoeg geld",
         "invalid_fine": "Ongeldige boetegegevens",
-        "fine_payment_failed": "De betaling van de boete is mislukt, de burger heeft het geld teruggekregen"
+        "fine_payment_failed": "De betaling van de boete is mislukt, de burger heeft het geld teruggekregen",
+        "no_money_bag_space": "Je hebt niet genoeg ruimte voor een geldzak",
+        "seize_cash_failed": "Het contante geld kon niet in beslag worden genomen"
     },
     "success": {
         "uncuffed": "Je bent ontboeid",

@@ -33,7 +33,9 @@
         "player_not_found": "プレイヤーが見つかりません",
         "insufficient_funds": "プレイヤーの所持金が不足しています",
         "invalid_fine": "罰金の内容が無効です",
-        "fine_payment_failed": "罰金の支払いに失敗しました。市民に返金されました"
+        "fine_payment_failed": "罰金の支払いに失敗しました。市民に返金されました",
+        "no_money_bag_space": "現金袋を入れる空きがありません",
+        "seize_cash_failed": "現金を没収できませんでした"
     },
     "success": {
         "uncuffed": "手錠を外されました",

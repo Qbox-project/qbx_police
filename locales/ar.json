@@ -33,7 +33,9 @@
         "player_not_found": "لم يتم العثور على اللاعب",
         "insufficient_funds": "لا يملك اللاعب المال الكافي",
         "invalid_fine": "تفاصيل الغرامة غير صالحة",
-        "fine_payment_failed": "فشل دفع الغرامة وتمت إعادة المال إلى المواطن"
+        "fine_payment_failed": "فشل دفع الغرامة وتمت إعادة المال إلى المواطن",
+        "no_money_bag_space": "ليس لديك مساحة كافية لحقيبة الأموال",
+        "seize_cash_failed": "تعذرت مصادرة الأموال"
     },
     "success": {
         "uncuffed": "أنت لست مكلبش",

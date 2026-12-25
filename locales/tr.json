@@ -33,7 +33,9 @@
         "player_not_found": "Oyuncu bulunamadı",
         "insufficient_funds": "Oyuncunun yeterli parası yok",
         "invalid_fine": "Geçersiz ceza bilgileri",
-        "fine_payment_failed": "Ceza ödemesi başarısız oldu, vatandaşın parası iade edildi"
+        "fine_payment_failed": "Ceza ödemesi başarısız oldu, vatandaşın parası iade edildi",
+        "no_money_bag_space": "Para çantası için yeterli yeriniz yok",
+        "seize_cash_failed": "Nakit paraya el konulamadı"
     },
     "success": {
         "uncuffed": "Kelepçeleriniz çözüldü",
