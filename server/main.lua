@@ -5,11 +5,16 @@ local casings = {}
 local bloodDrops = {}
 local fingerDrops = {}
 local updatingCops = false
+local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
+---@type table<number, number> game time until which a player may remove their own cuffs
+local selfReleaseUntil = {}
+---@type table<number, number> keeps two officers who act at once from undoing each other
+local cuffLockedUntil = {}
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
 if not loaded then
-    lib.print.error(('config/client.lua does not load on the server, so police vehicles stay locked: %s'):format(clientConfig))
+    lib.print.error(('config/client.lua does not load on the server, so police vehicles stay locked and soft cuffs can\'t be broken: %s'):format(clientConfig))
     clientConfig = {}
 end
 
@@ -276,15 +281,101 @@ local function isTargetTooFar(src, targetSrc, maxDistance)
     end
 end
 
+---@param player Player
+---@param isCuffed boolean
+local function setCuffed(player, isCuffed)
+    if not isCuffed then
+        selfReleaseUntil[player.PlayerData.source] = nil
+        cuffLockedUntil[player.PlayerData.source] = nil
+    end
+    player.Functions.SetMetaData('ishandcuffed', isCuffed)
+end
+
+---@param player? Player
+local function releaseCuffs(player)
+    if not player or not player.PlayerData.metadata.ishandcuffed then return end
+    local src = player.PlayerData.source
+    TriggerClientEvent('police:client:GetCuffed', src, src, false, false)
+    setCuffed(player, false)
+end
+
+---@return number milliseconds the skill check to break out of cuffs can take, with some room for latency
+local function getBreakOutTime()
+    local difficulty = clientConfig.breakCuffsDifficulty
+    if type(difficulty) ~= 'table' or not difficulty[1] then difficulty = { difficulty } end
+
+    local time = 5000
+    for i = 1, #difficulty do
+        time += 2000 / (skillCheckSpeeds[difficulty[i]] or difficulty[i].speedMultiplier or 1)
+    end
+    return time
+end
+
+---Players can cuff themselves, but only remove cuffs they put on themselves or are breaking out of.
+---@param src number
+---@param isCuffed boolean
+---@return boolean isAllowed
+local function setOwnCuffs(src, isCuffed)
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player or type(isCuffed) ~= 'boolean' then return false end
+    if isCuffed == (player.PlayerData.metadata.ishandcuffed or false) then return true end
+
+    if isCuffed then
+        selfReleaseUntil[src] = math.huge
+    elseif (selfReleaseUntil[src] or 0) < GetGameTimer() and not IsPlayerAceAllowed(src, 'mod') then
+        return false
+    end
+    setCuffed(player, isCuffed)
+    return true
+end
+
+lib.callback.register('qbx_police:server:setOwnCuffs', setOwnCuffs)
+
+RegisterNetEvent('police:server:SetHandcuffStatus', function(isHandcuffed)
+    setOwnCuffs(source, isHandcuffed)
+end)
+
+AddEventHandler('qbx_core:server:onSetMetaData', function(key, _, value, src)
+    if key == 'ishandcuffed' then Player(src).state.invBusy = value end
+end)
+
+AddEventHandler('QBCore:Server:PlayerLoaded', function(player)
+    if player.PlayerData.metadata.ishandcuffed then setCuffed(player, false) end
+end)
+
+AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    local player = exports.qbx_core:GetPlayer(src)
+    if player and player.PlayerData.metadata.ishandcuffed then setCuffed(player, false) end
+end)
+
+AddEventHandler('qbx_medical:server:playerRespawned', function(src)
+    releaseCuffs(exports.qbx_core:GetPlayer(src))
+end)
+
+AddEventHandler('playerDropped', function()
+    selfReleaseUntil[source] = nil
+    cuffLockedUntil[source] = nil
+end)
+
 lib.callback.register('police:server:CuffPlayer', function(src, cuffedSrc, isSoftcuff)
     if isTargetTooFar(src, cuffedSrc) then return end
 
     local player = exports.qbx_core:GetPlayer(src)
     if not player then return end
+    local metadata = player.PlayerData.metadata
+    if metadata.ishandcuffed or metadata.isdead or metadata.inlaststand then return end
     local cuffedPlayer = exports.qbx_core:GetPlayer(cuffedSrc)
     if not cuffedPlayer or not player.Functions.GetItemByName('handcuffs') then return end
 
-    TriggerClientEvent('police:client:GetCuffed', cuffedPlayer.PlayerData.source, player.PlayerData.source, isSoftcuff)
+    local target, now = cuffedPlayer.PlayerData.source, GetGameTimer()
+    if target == player.PlayerData.source or (cuffLockedUntil[target] or 0) > now then return end
+
+    local isCuffed = not cuffedPlayer.PlayerData.metadata.ishandcuffed or selfReleaseUntil[target] == math.huge
+    local canBreakOut = isCuffed and isSoftcuff and clientConfig.breakCuffs == true
+    selfReleaseUntil[target] = canBreakOut and now + getBreakOutTime() or nil
+    TriggerClientEvent('police:client:GetCuffed', target, player.PlayerData.source, isSoftcuff, isCuffed)
+    setCuffed(cuffedPlayer, isCuffed)
+    cuffLockedUntil[target] = now + 2500
 
     return true
 end)
@@ -383,6 +474,7 @@ if not IsUsingXTPrison then
             hasRecord = true,
             date = currentDate
         })
+        releaseCuffs(targetPlayer)
         if GetResourceState('qbx_prison') == 'started' then
             exports.qbx_prison:JailPlayer(targetPlayer.PlayerData.source, time)
         else
@@ -391,13 +483,6 @@ if not IsUsingXTPrison then
         exports.qbx_core:Notify(src, locale('info.sent_jail_for', time), 'inform')
     end)
 end
-
-RegisterNetEvent('police:server:SetHandcuffStatus', function(isHandcuffed)
-    local player = exports.qbx_core:GetPlayer(source)
-    if not player then return end
-    player.Functions.SetMetaData('ishandcuffed', isHandcuffed)
-    Player(source).state.invBusy = isHandcuffed
-end)
 
 RegisterNetEvent('heli:spotlight', function(state)
     TriggerClientEvent('heli:spotlight', -1, source, state)
