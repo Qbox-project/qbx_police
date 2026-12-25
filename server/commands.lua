@@ -347,7 +347,9 @@ lib.addCommand('ankletlocation', {
     local player = exports.qbx_core:GetPlayer(source)
     if not checkLeoAndOnDuty(player) then return end
     local target = exports.qbx_core:GetPlayerByCitizenId(args.cid)
-    if not target then return end
+    if not target then
+        return exports.qbx_core:Notify(source, locale('error.player_not_found'), 'error')
+    end
     if not target.PlayerData.metadata.tracker then
         return exports.qbx_core:Notify(source, locale('error.no_anklet'), 'error')
     end
