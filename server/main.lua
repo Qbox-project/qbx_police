@@ -61,6 +61,14 @@ local function isFiniteNumber(value)
     return type(value) == 'number' and value == value and value ~= math.huge and value ~= -math.huge
 end
 
+---@param coords any
+---@return boolean
+local function areValidCoords(coords)
+    local valueType = type(coords)
+    if valueType ~= 'vector3' and valueType ~= 'vector4' and valueType ~= 'table' then return false end
+    return isFiniteNumber(coords.x) and isFiniteNumber(coords.y) and isFiniteNumber(coords.z)
+end
+
 ---@param amount any
 ---@return boolean
 local function isPositiveInteger(amount)
@@ -874,6 +882,8 @@ RegisterNetEvent('evidence:server:UpdateStatus', function(data)
 end)
 
 RegisterNetEvent('evidence:server:CreateBloodDrop', function(citizenid, bloodtype, coords)
+    if type(citizenid) ~= 'string' or type(bloodtype) ~= 'string' or not areValidCoords(coords) then return end
+
     local bloodId = generateId(bloodDrops)
     bloodDrops[bloodId] = {
         dna = citizenid,
@@ -884,6 +894,8 @@ end)
 
 RegisterNetEvent('evidence:server:CreateFingerDrop', function(coords)
     local player = exports.qbx_core:GetPlayer(source)
+    if not player or not areValidCoords(coords) then return end
+
     local fingerId = generateId(fingerDrops)
     fingerDrops[fingerId] = player.PlayerData.metadata.fingerprint
     TriggerClientEvent('evidence:client:AddFingerPrint', -1, fingerId, player.PlayerData.metadata.fingerprint, coords)
@@ -940,6 +952,8 @@ RegisterNetEvent('evidence:server:AddFingerprintToInventory', function(fingerId,
 end)
 
 RegisterNetEvent('evidence:server:CreateCasing', function(weapon, serial, coords)
+    if not areValidCoords(coords) then return end
+
     local casingId = generateId(casings)
     local serieNumber = exports.ox_inventory:GetCurrentWeapon(source).metadata.serial
     if not serieNumber then
