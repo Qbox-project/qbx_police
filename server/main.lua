@@ -46,6 +46,12 @@ local function isTargetTooFar(src, targetSrc, maxDistance)
     end
 end
 
+---@param amount any
+---@return boolean
+local function isPositiveInteger(amount)
+    return type(amount) == 'number' and math.tointeger(amount) ~= nil and amount > 0
+end
+
 -- Functions
 local function updateBlips()
     local dutyPlayers = {}
@@ -553,7 +559,13 @@ RegisterNetEvent('police:server:BillPlayer', function(targetSrc, price)
     if isTargetTooFar(src, targetSrc) then return end
 
     local player = exports.qbx_core:GetPlayer(src)
-    if not player or player.PlayerData.job.type ~= 'leo' then return end
+    if not player then return end
+    if not IsLeoAndOnDuty(player) then
+        return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+    end
+    if not isPositiveInteger(price) then
+        return exports.qbx_core:Notify(src, locale('error.amount_higher'), 'error')
+    end
     local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
     if not targetPlayer then return end
 
@@ -562,27 +574,30 @@ RegisterNetEvent('police:server:BillPlayer', function(targetSrc, price)
     exports.qbx_core:Notify(targetPlayer.PlayerData.source, locale('info.fine_received', price), 'inform')
 end)
 
----@param src number
----@param targetSrc number
----@param maxDistance? number
----@return Player?
-local function getJailTarget(src, targetSrc, maxDistance)
-    if isTargetTooFar(src, targetSrc, maxDistance) then return end
-
-    local player = exports.qbx_core:GetPlayer(src)
-    if not player or player.PlayerData.job.type ~= 'leo' then return end
-    return exports.qbx_core:GetPlayer(targetSrc)
-end
-
 if IsUsingXTPrison then
     -- xt-prison handles this event too, but leaves the cuffs on
     RegisterNetEvent('police:server:JailPlayer', function(targetSrc)
-        releaseCuffs(getJailTarget(source, targetSrc, 5.0))
+        local src = source
+        if isTargetTooFar(src, targetSrc, 5.0) then return end
+
+        local player = exports.qbx_core:GetPlayer(src)
+        if not player or player.PlayerData.job.type ~= 'leo' then return end
+        releaseCuffs(exports.qbx_core:GetPlayer(targetSrc))
     end)
 else
     RegisterNetEvent('police:server:JailPlayer', function(targetSrc, time)
         local src = source
-        local targetPlayer = getJailTarget(src, targetSrc)
+        if isTargetTooFar(src, targetSrc) then return end
+
+        local player = exports.qbx_core:GetPlayer(src)
+        if not player then return end
+        if not IsLeoAndOnDuty(player) then
+            return exports.qbx_core:Notify(src, locale('error.on_duty_police_only'), 'error')
+        end
+        if not isPositiveInteger(time) then
+            return exports.qbx_core:Notify(src, locale('error.time_higher'), 'error')
+        end
+        local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
         if not targetPlayer then return end
 
         local currentDate = os.date('*t')
