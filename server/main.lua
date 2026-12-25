@@ -7,6 +7,10 @@ local bloodDrops = {}
 local fingerDrops = {}
 local updatingCops = false
 local skillCheckSpeeds = { easy = 1, medium = 1.5, hard = 1.75 }
+local alertCooldown = 2000
+local maxAlertLength = 200
+---@type table<number, number> game time of the last police alert each client sent
+local lastAlerts = {}
 ---@type table<number, number> game time until which a player may remove their own cuffs
 local selfReleaseUntil = {}
 ---@type table<number, number> keeps two officers who act at once from undoing each other
@@ -285,6 +289,12 @@ RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource
     if type(source) == 'number' then
         if text ~= nil and type(text) ~= 'string' then return end
         if camId ~= nil and type(camId) ~= 'number' and type(camId) ~= 'string' then return end
+        local now = GetGameTimer()
+        if lastAlerts[source] and now - lastAlerts[source] < alertCooldown then return end
+
+        lastAlerts[source] = now
+        text = text and text:sub(1, maxAlertLength)
+        camId = type(camId) == 'string' and camId:sub(1, maxAlertLength) or camId
         playerSource, coords = source, nil
     end
 
@@ -485,6 +495,7 @@ AddEventHandler('playerDropped', function()
     robberies[source] = nil
     selfReleaseUntil[source] = nil
     cuffLockedUntil[source] = nil
+    lastAlerts[source] = nil
 end)
 
 lib.callback.register('police:server:CuffPlayer', function(src, cuffedSrc, isSoftcuff)
