@@ -103,7 +103,7 @@
         "off_duty": "[E] - Mene virkavapaalle",
         "onoff_duty": "Päälle/Pois Virka",
         "stash": "Kätkeä %s",
-        "delete_spike": "[~r~E~s~] Poista piikkimatto",
+        "delete_spike": "[E] Poista piikkimatto",
         "close_camera": "Sulje kamera",
         "bullet_casing": "[~g~G~s~] Luodin kotelo %s",
         "casing": "Luodin kotelo",

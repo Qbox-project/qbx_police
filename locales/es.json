@@ -103,7 +103,7 @@
         "off_duty": "[E] - Salir de servicio",
         "onoff_duty": "On/Fuera Servicio",
         "stash": "Hueco %s",
-        "delete_spike": "[~r~E~s~] Eliminar pinchos",
+        "delete_spike": "[E] Eliminar pinchos",
         "close_camera": "Cerrar camara",
         "bullet_casing": "[~g~G~s~] Casquillo de bala %s",
         "casing": "Casquillo",
