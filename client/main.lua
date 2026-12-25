@@ -42,7 +42,6 @@ local function removeBlips()
 end
 
 AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
-    TriggerServerEvent('police:server:SetHandcuffStatus', false)
     TriggerServerEvent('police:server:UpdateCurrentCops')
 
     local trackerClothingData = {}
@@ -72,7 +71,6 @@ AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
 end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
-    TriggerServerEvent('police:server:SetHandcuffStatus', false)
     TriggerServerEvent('police:server:UpdateCurrentCops')
     IsEscorted = false
     ClearPedTasks(cache.ped)
@@ -156,7 +154,6 @@ end)
 
 if not isUsingXTPrison then
     RegisterNetEvent('police:client:SendToJail', function(time)
-        TriggerServerEvent('police:server:SetHandcuffStatus', false)
         IsEscorted = false
         ClearPedTasks(cache.ped)
         DetachEntity(cache.ped, true, false)
