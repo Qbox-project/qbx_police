@@ -280,19 +280,22 @@ end)
 ---@param text? string
 ---@param camId? number | string
 ---@param playerSource? number player to locate, ignored when a client sends the event
-RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource)
+---@param coords? vector3 place to report instead of the player's, ignored when a client sends the event
+RegisterNetEvent('police:server:policeAlert', function(text, camId, playerSource, coords)
     if type(source) == 'number' then
         if text ~= nil and type(text) ~= 'string' then return end
         if camId ~= nil and type(camId) ~= 'number' and type(camId) ~= 'string' then return end
-        playerSource = source
+        playerSource, coords = source, nil
     end
 
-    local ped = GetPlayerPed(playerSource or source)
-    local coords = GetEntityCoords(ped)
+    local ped = playerSource and GetPlayerPed(playerSource) or 0
+    if not coords and ped ~= 0 then coords = GetEntityCoords(ped) end
     local players = exports.qbx_core:GetQBPlayers()
     for k, v in pairs(players) do
         if IsLeoAndOnDuty(v) then
-            if camId then
+            if not coords then
+                exports.qbx_core:Notify(k, camId and text .. locale('info.camera_id') .. camId or text, 'inform')
+            elseif camId then
                 local alertData = {
                     title = locale('info.new_call'),
                     coords = coords,
