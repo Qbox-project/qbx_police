@@ -44,6 +44,7 @@ function IsLeoAndOnDuty(player, minGrade)
 end
 
 local function isTargetTooFar(src, targetSrc, maxDistance)
+    if type(targetSrc) ~= 'number' then return true end
     maxDistance = maxDistance or 2.5
     local playerPed = GetPlayerPed(src)
     local targetPed = GetPlayerPed(targetSrc)
