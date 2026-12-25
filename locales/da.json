@@ -28,7 +28,12 @@
         "have_evidence_bag": "Du skal have en tom bevispose med dig",
         "no_driver_license": "Ingen kørekort",
         "not_cuffed_dead": "Civilisten er ikke i håndjern eller død",
-        "no_rob": "Denne person er ikke i håndjern, død eller med hænderne oppe"
+        "no_rob": "Denne person er ikke i håndjern, død eller med hænderne oppe",
+        "target_too_far": "Målet er for langt væk",
+        "player_not_found": "Spilleren blev ikke fundet",
+        "insufficient_funds": "Spilleren har ikke penge nok",
+        "invalid_fine": "Ugyldige bødeoplysninger",
+        "fine_payment_failed": "Betalingen af bøden mislykkedes, og borgeren fik pengene tilbage"
     },
     "success": {
         "uncuffed": "Du er blevet løsnet fra håndjern",
@@ -44,7 +49,10 @@
         "put_anklet_on": "Du satte en ankelsporing på %s %s",
         "vehicle_flagged": "Køretøj %s er markeret for %s",
         "impound_vehicle_removed": "Køretøj taget ud af beslag!",
-        "impounded": "Køretøj beslaglagt"
+        "impounded": "Køretøj beslaglagt",
+        "escapedcuff": "Du slap ud af håndjernene!",
+        "fine_issued": "Du har fået en bøde på $%d for: %s af betjent %s (%s)",
+        "fine_sent": "Du gav %s en bøde på $%d"
     },
     "info": {
         "mr": "Hr.",
@@ -121,7 +129,14 @@
         "officer_down": "Betjent %s | %s nede",
         "plate_triggered": "Et køretøj med nummerplade %s blev markeret på %s af radar #%s",
         "plate_triggered_blip": "Køretøj markeret af radar #%s",
-        "camera_id": " - Kamera ID: "
+        "camera_id": " - Kamera ID: ",
+        "fine_title": "Udsted bøde",
+        "law_violated": "Overtrådt lov/forseelse",
+        "law_placeholder": "f.eks. for høj fart, kørsel over for rødt",
+        "fine_amount": "Bødebeløb ($)",
+        "officer_notes": "Betjentens noter (valgfrit)",
+        "notes_placeholder": "Flere oplysninger om overtrædelsen...",
+        "select_citizen": "Vælg borger"
     },
     "evidence": {
         "red_hands": "Røde hænder",
@@ -148,7 +163,7 @@
         "pol_armory": "Politiets våbenlager"
     },
     "email": {
-        "sender": "Central Judicial Collection Agency",
+        "sender": "Det Centrale Retslige Inddrivelsesagentur",
         "subject": "Gældsinddrivelse",
         "message": "Kære %s. %s, <br /><br />Det Centrale Retslige Inddrivelsesagentur (CJCA) har trukket de bøder, du modtog fra politiet.<br />Der er <strong>$%s</strong> trukket fra din konto.<br /><br />Venlig hilsen,<br />Hr. I.K. Graai"
     },
@@ -182,7 +197,8 @@
         "police_report": "Politi rapport",
         "message_sent": "Besked at sende",
         "civilian_call": "Civilt opkald",
-        "emergency_call": "Nyt 911 opkald"
+        "emergency_call": "Nyt 911 opkald",
+        "fine": "Udsted en bøde til en spiller i nærheden (Kun politi)"
     },
     "progressbar": {
         "blood_clear": "Rydder blod...",

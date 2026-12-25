@@ -28,7 +28,12 @@
         "have_evidence_bag": "Musisz mieć przy sobie pustą torbę na dowody",
         "no_driver_license": "Brak prawa jazdy",
         "not_cuffed_dead": "Obywatel nie jest zakuty lub martwy",
-        "no_rob": "Ta osoba nie jest zakuta, martwa ani nie ma rąk w górze"
+        "no_rob": "Ta osoba nie jest zakuta, martwa ani nie ma rąk w górze",
+        "target_too_far": "Cel jest za daleko",
+        "player_not_found": "Nie znaleziono gracza",
+        "insufficient_funds": "Gracz nie ma wystarczających środków",
+        "invalid_fine": "Nieprawidłowe dane mandatu",
+        "fine_payment_failed": "Płatność mandatu nie powiodła się, pieniądze zwrócono obywatelowi"
     },
     "success": {
         "uncuffed": "Odkuto",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "Pojazd %s został oznaczony z powodu: %s",
         "impound_vehicle_removed": "Pojazd został odebrany z aresztu!",
         "impounded": "Pojazd został aresztowany",
-        "escapedcuff": "Wymknięto się z kajdanek!"
+        "escapedcuff": "Wymknięto się z kajdanek!",
+        "fine_issued": "Otrzymano mandat $%d za: %s od funkcjonariusza %s (%s)",
+        "fine_sent": "Wystawiono mandat: %s, kwota: $%d"
     },
     "info": {
         "mr": "Pan",
@@ -122,7 +129,14 @@
         "officer_down": "Oficer %s | %s Ranny",
         "plate_triggered": "Pojazd o numerze rejestracyjnym %s został oznaczony na %s przez radar #%s",
         "plate_triggered_blip": "Pojazd oznaczony przez radar #%s",
-        "camera_id": " - ID kamery: "
+        "camera_id": " - ID kamery: ",
+        "fine_title": "Wystaw mandat",
+        "law_violated": "Naruszone prawo/wykroczenie",
+        "law_placeholder": "np. przekroczenie prędkości, przejazd na czerwonym świetle",
+        "fine_amount": "Kwota mandatu ($)",
+        "officer_notes": "Notatki funkcjonariusza (opcjonalnie)",
+        "notes_placeholder": "Dodatkowe informacje o wykroczeniu...",
+        "select_citizen": "Wybierz obywatela"
     },
     "evidence": {
         "red_hands": "Czerwone dłonie",
@@ -183,7 +197,8 @@
         "police_report": "Raport policyjny",
         "message_sent": "Wiadomość do wysłania",
         "civilian_call": "Zgłoszenie cywilne",
-        "emergency_call": "Nowe zgłoszenie 911"
+        "emergency_call": "Nowe zgłoszenie 911",
+        "fine": "Wystaw mandat pobliskiemu graczowi (tylko policja)"
     },
     "progressbar": {
         "blood_clear": "Usuwanie krwi...",

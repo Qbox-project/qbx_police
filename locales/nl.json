@@ -28,7 +28,12 @@
         "have_evidence_bag": "U dient een lege bewijszak bij u te hebben",
         "no_driver_license": "Geen rijbewijs",
         "not_cuffed_dead": "De burger is niet geboeid of dood",
-        "no_rob": "Deze persoon is niet geboeid, dood of handen omhoog"
+        "no_rob": "Deze persoon is niet geboeid, dood of handen omhoog",
+        "target_too_far": "Het doelwit is te ver weg",
+        "player_not_found": "Speler niet gevonden",
+        "insufficient_funds": "De speler heeft niet genoeg geld",
+        "invalid_fine": "Ongeldige boetegegevens",
+        "fine_payment_failed": "De betaling van de boete is mislukt, de burger heeft het geld teruggekregen"
     },
     "success": {
         "uncuffed": "Je bent ontboeid",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "Voertuig %s is gemarkeerd voor %s",
         "impound_vehicle_removed": "Voertuig uit beslag genomen!",
         "impounded": "Voertuig in beslag genomen",
-        "escapedcuff": "Je bent uit de handboeien geglipt!"
+        "escapedcuff": "Je bent uit de handboeien geglipt!",
+        "fine_issued": "Je hebt een boete van $%d gekregen voor: %s van agent %s (%s)",
+        "fine_sent": "Je hebt %s een boete van $%d gegeven"
     },
     "info": {
         "mr": "Dhr.",
@@ -122,7 +129,14 @@
         "officer_down": "Agent %s | %s neergegaan",
         "plate_triggered": "Een voertuig met kenteken %s werd op %s gemarkeerd door radar #%s",
         "plate_triggered_blip": "Voertuig gemarkeerd door radar #%s",
-        "camera_id": "- Camera-ID:"
+        "camera_id": "- Camera-ID:",
+        "fine_title": "Boete uitschrijven",
+        "law_violated": "Overtreden wet/overtreding",
+        "law_placeholder": "bijv. te hard rijden, door rood rijden",
+        "fine_amount": "Boetebedrag ($)",
+        "officer_notes": "Notities van de agent (optioneel)",
+        "notes_placeholder": "Meer details over de overtreding...",
+        "select_citizen": "Selecteer burger"
     },
     "evidence": {
         "red_hands": "Rode handen",
@@ -183,7 +197,8 @@
         "police_report": "Politierapport",
         "message_sent": "Bericht dat moet worden verzonden",
         "civilian_call": "Civiele oproep",
-        "emergency_call": "Nieuwe 911-oproep"
+        "emergency_call": "Nieuwe 911-oproep",
+        "fine": "Een speler in de buurt een boete geven (alleen politie)"
     },
     "progressbar": {
         "blood_clear": "Bloed zuiveren...",

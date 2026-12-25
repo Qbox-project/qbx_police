@@ -25,7 +25,15 @@
         "no_anklet": "Táto osoba nemá členkový sledovač.",
         "have_evidence_bag": "Musíte mať so sebou prázdnu tašku s dôkazmi",
         "no_driver_license": "Žiaden vodičský preukaz",
-        "not_cuffed_dead": "Civilista nie je spútaný a ani mŕtvy"
+        "not_cuffed_dead": "Civilista nie je spútaný a ani mŕtvy",
+        "in_vehicle": "Vo vozidle to nemôžete urobiť",
+        "vehicle_flag": "Vozidlo je už označené",
+        "no_rob": "Táto osoba nie je spútaná, mŕtva a ani nemá ruky hore",
+        "target_too_far": "Cieľ je príliš ďaleko",
+        "player_not_found": "Hráč sa nenašiel",
+        "insufficient_funds": "Hráč nemá dostatok peňazí",
+        "invalid_fine": "Neplatné údaje o pokute",
+        "fine_payment_failed": "Platba pokuty zlyhala, občanovi boli peniaze vrátené"
     },
     "success": {
         "uncuffed": "Boli ste zbavení pút",
@@ -40,7 +48,11 @@
         "put_anklet": "Nasadil si členkový sledovač.",
         "put_anklet_on": "Nasadil si sledovač osobe %s %s",
         "vehicle_flagged": "Vozidlo %s bol označený pre %s",
-        "impound_vehicle_removed": "Vozidlo vytiahnuté z odťahovky!"
+        "impound_vehicle_removed": "Vozidlo vytiahnuté z odťahovky!",
+        "impounded": "Vozidlo bolo odtiahnuté",
+        "escapedcuff": "Vyvliekli ste sa z pút!",
+        "fine_issued": "Dostali ste pokutu $%d za: %s od policajta %s (%s)",
+        "fine_sent": "Udelili ste pokutu osobe %s vo výške $%d"
     },
     "info": {
         "mr": "Pán",
@@ -87,7 +99,7 @@
         "current_evidence": "%s | Zásuvka %s",
         "on_duty": "[~g~E~s~] - Ísť do služby",
         "off_duty": "[~r~E~s~] - Ísť mimo službu",
-        "onoff_duty": "On/Off Duty",
+        "onoff_duty": "Začať/Ukončiť službu",
         "stash": "Úložisko %s",
         "delete_spike": "[~r~E~s~] Odstrániť Spajky",
         "close_camera": "Zatvoriť kameru",
@@ -110,7 +122,21 @@
         "stash_enter": "[~g~E~s~] Otvoriť úložisko",
         "target_location": "Lokácia osoby %s %s je vyznačená na mape",
         "anklet_location": "Lokácia sledovača",
-        "new_call": "Nový hovor"
+        "new_call": "Nový hovor",
+        "camera_id_help": "ID kamery",
+        "searched_success": "Dokončili ste prehliadku tejto osoby",
+        "grab_veh": "[E] - Garáž vozidiel",
+        "evidence": "[E] - Dôkazy",
+        "officer_down": "Policajt %s | %s zranený",
+        "plate_triggered": "Vozidlo s evidenčným číslom %s bolo zachytené na %s radarom #%s",
+        "plate_triggered_blip": "Vozidlo zachytené radarom #%s",
+        "fine_title": "Udeliť pokutu",
+        "law_violated": "Porušený zákon/priestupok",
+        "law_placeholder": "napr. prekročenie rýchlosti, jazda na červenú",
+        "fine_amount": "Výška pokuty ($)",
+        "officer_notes": "Poznámky policajta (nepovinné)",
+        "notes_placeholder": "Ďalšie podrobnosti o priestupku...",
+        "select_citizen": "Vyberte občana"
     },
     "evidence": {
         "red_hands": "Červené ruky",
@@ -171,13 +197,15 @@
         "police_report": "Policajná správa",
         "message_sent": "Správa na odoslanie",
         "civilian_call": "Hovor od civilistu",
-        "emergency_call": "Nový 911 hovor"
+        "emergency_call": "Nový 911 hovor",
+        "fine": "Udeliť pokutu hráčovi v blízkosti (Len Polícia)"
     },
     "progressbar": {
         "blood_clear": "Čistíš krv...",
         "bullet_casing": "Odstráňuješ púzdra od nábojníc..",
         "robbing": "Okrádaš...",
         "place_object": "Pokládaš objekt..",
-        "remove_object": "Odstraňuješ objekt.."
+        "remove_object": "Odstraňuješ objekt..",
+        "impound": "Odťahuješ vozidlo.."
     }
 }

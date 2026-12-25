@@ -25,7 +25,15 @@
         "no_anklet": "هذا الشخص ليس لديه خلخال تتبع",
         "have_evidence_bag": "يجب أن يكون معك حقيبة أدلة فارغة",
         "no_driver_license": "بدون رخصة قيادة",
-        "not_cuffed_dead": "الشخص ليس مكلبش أو ميت"
+        "not_cuffed_dead": "الشخص ليس مكلبش أو ميت",
+        "in_vehicle": "لا يمكنك فعل ذلك داخل السيارة",
+        "vehicle_flag": "تم وضع علامة على المركبة مسبقا",
+        "no_rob": "هذا الشخص ليس مكلبش أو ميت أو رافع يديه",
+        "target_too_far": "الشخص بعيد جدا",
+        "player_not_found": "لم يتم العثور على اللاعب",
+        "insufficient_funds": "لا يملك اللاعب المال الكافي",
+        "invalid_fine": "تفاصيل الغرامة غير صالحة",
+        "fine_payment_failed": "فشل دفع الغرامة وتمت إعادة المال إلى المواطن"
     },
     "success": {
         "uncuffed": "أنت لست مكلبش",
@@ -41,7 +49,10 @@
         "put_anklet_on": "%s %s وضع تعقب على",
         "vehicle_flagged": "%s | %s تم الابلاغ عن",
         "impound_vehicle_removed": "اخرجت السيارة من الحجز",
-        "impounded": "السيارة محجوزة"
+        "impounded": "السيارة محجوزة",
+        "escapedcuff": "لقد أفلت من الكلبشات!",
+        "fine_issued": "تم تغريمك $%d بسبب: %s من قبل الضابط %s (%s)",
+        "fine_sent": "لقد غرمت %s مبلغ $%d"
     },
     "info": {
         "mr": "السيد.",
@@ -112,7 +123,20 @@
         "target_location": "%s %s تم تسجيله في الخريطة",
         "anklet_location": "ﻊﺒﺘﺗ ﻝﺎﺨﻠﺧ",
         "new_call": "اتصال جديد",
-        "officer_down": "%s | %s مات"
+        "officer_down": "%s | %s مات",
+        "camera_id_help": "ايدي الكاميرا",
+        "searched_success": "لقد انتهيت من تفتيش هذا الشخص",
+        "grab_veh": "[E] - كراج السيارات",
+        "evidence": "[E] - الأدلة",
+        "plate_triggered": "تم رصد مركبة بلوحة %s في %s بواسطة الرادار رقم %s",
+        "plate_triggered_blip": "تم رصد مركبة بواسطة الرادار رقم %s",
+        "fine_title": "إصدار غرامة",
+        "law_violated": "القانون / المخالفة",
+        "law_placeholder": "مثال: السرعة الزائدة، تجاوز الإشارة الحمراء",
+        "fine_amount": "مبلغ الغرامة ($)",
+        "officer_notes": "ملاحظات الضابط (اختياري)",
+        "notes_placeholder": "تفاصيل إضافية عن المخالفة...",
+        "select_citizen": "اختر المواطن"
     },
     "evidence": {
         "red_hands": "الأيدي حمراء",
@@ -173,7 +197,8 @@
         "police_report": "تقرير الشرطة",
         "message_sent": "سيتم إرسال الرسالة",
         "civilian_call": "نداء مدني",
-        "emergency_call": "911 اتصال من"
+        "emergency_call": "911 اتصال من",
+        "fine": "إصدار غرامة للاعب قريب (الشرطة فقط)"
     },
     "progressbar": {
         "blood_clear": "تطهير الدم",

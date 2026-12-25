@@ -26,7 +26,14 @@
         "have_evidence_bag": "Du brauchst einen leeren Beweisbeutel",
         "no_driver_license": "Keinen Führerschein",
         "not_cuffed_dead": "Person ist nicht gefesselt oder tot",
-        "no_rob": "Diese Person ist nicht gefesselt, tot oder hat die Hände hoch."
+        "no_rob": "Diese Person ist nicht gefesselt, tot oder hat die Hände hoch.",
+        "in_vehicle": "Das geht nicht in einem Fahrzeug",
+        "vehicle_flag": "Das Fahrzeug ist bereits markiert",
+        "target_too_far": "Die Person ist zu weit entfernt",
+        "player_not_found": "Spieler nicht gefunden",
+        "insufficient_funds": "Die Person hat nicht genug Geld",
+        "invalid_fine": "Ungültige Angaben zum Bußgeld",
+        "fine_payment_failed": "Die Zahlung des Bußgelds ist fehlgeschlagen, der Bürger hat sein Geld zurückerhalten"
     },
     "success": {
         "uncuffed": "Du wurdest gefesselt",
@@ -42,7 +49,10 @@
         "put_anklet_on": "Du hast %s %s eine Fußfessel angelegt",
         "vehicle_flagged": "Fahrzeug %s wird zur Fahndung ausgeschrieben, Grund: %s",
         "impound_vehicle_removed": "Fahrzeug aus dem Verwahrhof entfernt!",
-        "impounded": "Fahrzeugbeschlagnahmung"
+        "impounded": "Fahrzeugbeschlagnahmung",
+        "escapedcuff": "Du hast dich aus den Handschellen befreit!",
+        "fine_issued": "Du hast ein Bußgeld von $%d erhalten für: %s von Officer %s (%s)",
+        "fine_sent": "Du hast %s ein Bußgeld von $%d ausgestellt"
     },
     "info": {
         "mr": "Mr.",
@@ -119,7 +129,14 @@
         "new_call": "Neuer Anruf",
         "officer_down": "Polizist %s | %s am Boden",
         "plate_triggered": "Ein Fahrzeug mit dem Kennzeichen %s wurde auf der Straße %s vom Radar #%s erfasst",
-        "plate_triggered_blip": "Fahrzeug von Radar #%s erfasst"
+        "plate_triggered_blip": "Fahrzeug von Radar #%s erfasst",
+        "fine_title": "Bußgeld ausstellen",
+        "law_violated": "Verstoß",
+        "law_placeholder": "z. B. Geschwindigkeitsüberschreitung, Rotlichtverstoß",
+        "fine_amount": "Höhe des Bußgelds ($)",
+        "officer_notes": "Notizen des Beamten (optional)",
+        "notes_placeholder": "Weitere Angaben zum Verstoß...",
+        "select_citizen": "Bürger auswählen"
     },
     "evidence": {
         "red_hands": "Blutige Hände",
@@ -180,7 +197,8 @@
         "police_report": "Polizeibericht",
         "message_sent": "Nachricht",
         "civilian_call": "Zivilist in Not",
-        "emergency_call": "Polizei NOTRUF"
+        "emergency_call": "Polizei NOTRUF",
+        "fine": "Einer Person in der Nähe ein Bußgeld ausstellen (Polizei)"
     },
     "progressbar": {
         "blood_clear": "Blut entfernen...",

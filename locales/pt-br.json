@@ -28,7 +28,12 @@
         "have_evidence_bag": "Você deve ter uma bolsa de evidências vazia com você",
         "no_driver_license": "Nenhuma licença de motorista",
         "not_cuffed_dead": "O civil não está algemado ou morto",
-        "no_rob": "Esta pessoa não está algemada, morta ou com as mãos para cima"
+        "no_rob": "Esta pessoa não está algemada, morta ou com as mãos para cima",
+        "target_too_far": "O alvo está muito longe",
+        "player_not_found": "Jogador não encontrado",
+        "insufficient_funds": "O jogador não tem saldo suficiente",
+        "invalid_fine": "Dados da multa inválidos",
+        "fine_payment_failed": "O pagamento da multa falhou; o cidadão foi reembolsado"
     },
     "success": {
         "uncuffed": "Você foi desvinculado das algemas",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "Veículo %s foi sinalizado por %s",
         "impound_vehicle_removed": "Veículo retirado do depósito!",
         "impounded": "Veículo apreendido",
-        "escapedcuff": "Você escapuliu das algemas!"
+        "escapedcuff": "Você escapuliu das algemas!",
+        "fine_issued": "Você foi multado em $%d por: %s pelo oficial %s (%s)",
+        "fine_sent": "Você multou %s em $%d"
     },
     "info": {
         "mr": "Sr.",
@@ -122,7 +129,14 @@
         "officer_down": "Oficial %s | %s Abaixo",
         "plate_triggered": "Um veículo com a placa %s foi sinalizado em %s pelo radar #%s",
         "plate_triggered_blip": "Veículo sinalizado pelo radar #%s",
-        "camera_id":  " - ID da Câmera: "
+        "camera_id":  " - ID da Câmera: ",
+        "fine_title": "Aplicar Multa",
+        "law_violated": "Lei/Infração Violada",
+        "law_placeholder": "ex.: excesso de velocidade, avançar o sinal vermelho",
+        "fine_amount": "Valor da Multa ($)",
+        "officer_notes": "Observações do Oficial (Opcional)",
+        "notes_placeholder": "Mais detalhes sobre a infração...",
+        "select_citizen": "Selecionar Cidadão"
     },
     "evidence": {
         "red_hands": "Mãos Vermelhas",
@@ -165,6 +179,53 @@
         "empty": "Vazio",
         "analyze": "Analisar",
         "analyze_blood": "Analisar Sangue",
-        "item": "Item"
+        "item": "Item",
+        "pol_armory": "Arsenal Policial"
+    },
+    "email": {
+        "sender": "Agência Central de Cobrança Judicial",
+        "subject": "Cobrança de dívida",
+        "message": "Prezado(a) %s. %s, <br /><br />A Agência Central de Cobrança Judicial (CJCA) cobrou as multas que você recebeu da polícia.<br />Foram retirados <strong>$%s</strong> da sua conta.<br /><br />Atenciosamente,<br />Sr. I.K. Graai"
+    },
+    "commands": {
+        "place_spike": "Colocar Tira de Espinhos (Apenas Polícia)",
+        "license_grant": "Conceder uma licença a alguém",
+        "license_revoke": "Revogar uma licença de alguém",
+        "place_object": "Colocar/Deletar um Objeto (Apenas Polícia)",
+        "cuff_player": "Algemar Jogador (Apenas Polícia)",
+        "escort": "Escoltar Jogador",
+        "callsign": "Definir seu sinal de chamada",
+        "clear_casign": "Limpar Cartuchos da Área (Apenas Polícia)",
+        "jail_player": "Prender Jogador (Apenas Polícia)",
+        "unjail_player": "Soltar Jogador da Prisão (Apenas Polícia)",
+        "clearblood": "Limpar o Sangue da Área (Apenas Polícia)",
+        "seizecash": "Confiscar Dinheiro (Apenas Polícia)",
+        "softcuff": "Algemar Levemente (Apenas Polícia)",
+        "camera": "Ver Câmera de Segurança (Apenas Polícia)",
+        "flagplate": "Sinalizar uma Placa (Apenas Polícia)",
+        "unflagplate": "Remover a Sinalização de uma Placa (Apenas Polícia)",
+        "plateinfo": "Consultar uma Placa (Apenas Polícia)",
+        "depot": "Apreender com Preço (Apenas Polícia)",
+        "impound": "Apreender um Veículo (Apenas Polícia)",
+        "paytow": "Pagar Motorista de Guincho (Apenas Polícia)",
+        "paylawyer": "Pagar Advogado (Apenas Polícia e Juiz)",
+        "anklet": "Colocar Tornozeleira Rastreadora (Apenas Polícia)",
+        "ankletlocation": "Obter a localização da tornozeleira de uma pessoa",
+        "removeanklet": "Remover Tornozeleira Rastreadora (Apenas Polícia)",
+        "drivinglicense": "Confiscar Licença de Motorista (Apenas Polícia)",
+        "takedna": "Coletar uma amostra de DNA de uma pessoa (requer saco de evidências vazio) (Apenas Polícia)",
+        "police_report": "Boletim Policial",
+        "message_sent": "Mensagem a ser enviada",
+        "civilian_call": "Chamada de Civil",
+        "emergency_call": "Nova Chamada 911",
+        "fine": "Aplicar uma multa a um jogador próximo (Apenas Polícia)"
+    },
+    "progressbar": {
+        "blood_clear": "Limpando Sangue...",
+        "bullet_casing": "Removendo cartuchos..",
+        "robbing": "Roubando Pessoa...",
+        "place_object": "Colocando objeto..",
+        "remove_object": "Removendo objeto..",
+        "impound": "Apreendendo Veículo.."
     }
 }

@@ -25,7 +25,15 @@
         "no_anklet": "Esta persona no tiene una tobillera puesta.",
         "have_evidence_bag": "Debes tener una bolsa de evidencia vacía contigo",
         "no_driver_license": "No tienes permiso de conducir",
-        "not_cuffed_dead": "Civil no está esposado ni muerto"
+        "not_cuffed_dead": "Civil no está esposado ni muerto",
+        "in_vehicle": "No puedes hacer eso en un vehículo",
+        "vehicle_flag": "El vehículo ya está marcado",
+        "no_rob": "Esta persona no está esposada, muerta ni con las manos en alto",
+        "target_too_far": "El objetivo está demasiado lejos",
+        "player_not_found": "Jugador no encontrado",
+        "insufficient_funds": "El jugador no tiene fondos suficientes",
+        "invalid_fine": "Los datos de la multa no son válidos",
+        "fine_payment_failed": "El pago de la multa ha fallado; se ha devuelto el dinero al ciudadano"
     },
     "success": {
         "uncuffed": "Has sido desesposado",
@@ -41,7 +49,10 @@
         "put_anklet_on": "Has puesto una tobillera a %s %s",
         "vehicle_flagged": "Vehiculo %s Ha sido marcado por %s",
         "impound_vehicle_removed": "¡Vehículo sacado del embargo!",
-        "impounded": "Vehículo incautado.."
+        "impounded": "Vehículo incautado..",
+        "escapedcuff": "¡Te has librado de las esposas!",
+        "fine_issued": "Has recibido una multa de $%d por: %s del agente %s (%s)",
+        "fine_sent": "Has multado a %s con $%d"
     },
     "info": {
         "mr": "Sr.",
@@ -75,7 +86,7 @@
         "no_status": "No notas nada inusual en esta persona",
         "cash_found": "Encontraste $%s en el civil",
         "sent_jail_for": "Enviaste a la persona a prisión por %s meses",
-        "fine_received": "You received a fine of $%s",
+        "fine_received": "Has recibido una multa de $%s",
         "blip_text": "Alerta de la policia - %s",
         "jail_time_input": "Tiempo en prision",
         "submit": "Aceptar",
@@ -113,7 +124,19 @@
         "anklet_location": "Localizacion tobillera",
         "new_call": "Nueva llamada",
         "officer_down": "official %s | %s Salio de servicio",
-        "camera_id": " - ID de Cámara: "
+        "camera_id": " - ID de Cámara: ",
+        "searched_success": "Has terminado de cachear a esta persona",
+        "grab_veh": "[E] - Garaje de vehiculos",
+        "evidence": "[E] - Pruebas",
+        "plate_triggered": "Un vehículo con matrícula %s ha sido detectado en %s por el radar #%s",
+        "plate_triggered_blip": "Vehículo detectado por el radar #%s",
+        "fine_title": "Poner multa",
+        "law_violated": "Ley/infracción cometida",
+        "law_placeholder": "p. ej., exceso de velocidad, saltarse un semáforo en rojo",
+        "fine_amount": "Importe de la multa ($)",
+        "officer_notes": "Notas del agente (opcional)",
+        "notes_placeholder": "Más detalles sobre la infracción...",
+        "select_citizen": "Seleccionar ciudadano"
     },
     "evidence": {
         "red_hands": "Manos rojas",
@@ -174,7 +197,8 @@
         "police_report": "Reporte policial",
         "message_sent": "Mensaje a enviar",
         "civilian_call": "Llamada civil",
-        "emergency_call": "Nueva llamada al 911"
+        "emergency_call": "Nueva llamada al 911",
+        "fine": "Multar a un jugador cercano (Solo policia)"
     },
     "progressbar": {
         "blood_clear": "Limpiar la sangre ...",

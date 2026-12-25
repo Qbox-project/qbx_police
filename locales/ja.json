@@ -28,7 +28,12 @@
         "have_evidence_bag": "空の証拠袋を持っている必要があります",
         "no_driver_license": "運転免許証がありません",
         "not_cuffed_dead": "市民は手錠をかけられていないか死亡していません",
-        "no_rob": "この人物は手錠をかけられておらず、死亡しておらず、手を上げていません"
+        "no_rob": "この人物は手錠をかけられておらず、死亡しておらず、手を上げていません",
+        "target_too_far": "対象が遠すぎます",
+        "player_not_found": "プレイヤーが見つかりません",
+        "insufficient_funds": "プレイヤーの所持金が不足しています",
+        "invalid_fine": "罰金の内容が無効です",
+        "fine_payment_failed": "罰金の支払いに失敗しました。市民に返金されました"
     },
     "success": {
         "uncuffed": "手錠を外されました",
@@ -45,7 +50,9 @@
         "vehicle_flagged": "車両 %s が %s の理由でフラグが立てられました",
         "impound_vehicle_removed": "車両が押収場から取り出されました！",
         "impounded": "車両が押収されました",
-        "escapedcuff": "手錠を外しました！"
+        "escapedcuff": "手錠を外しました！",
+        "fine_issued": "$%d の罰金を科されました。理由：%s、担当警官：%s（%s）",
+        "fine_sent": "%s に $%d の罰金を科しました"
     },
     "info": {
         "mr": "男",
@@ -122,7 +129,14 @@
         "officer_down": "警官 %s | %s が倒れました",
         "plate_triggered": "ナンバー %s の車両が %s のレーダー #%s によってフラグが立てられました",
         "plate_triggered_blip": "レーダー #%s によってフラグが立てられた車両",
-        "camera_id": " - カメラID："
+        "camera_id": " - カメラID：",
+        "fine_title": "罰金を発行",
+        "law_violated": "違反した法律/違反内容",
+        "law_placeholder": "例：速度超過、信号無視",
+        "fine_amount": "罰金額 ($)",
+        "officer_notes": "警官のメモ（任意）",
+        "notes_placeholder": "違反に関する詳細...",
+        "select_citizen": "市民を選択"
     },
     "evidence": {
         "red_hands": "手が赤い",
@@ -183,7 +197,8 @@
         "police_report": "警察レポート",
         "message_sent": "送信するメッセージ",
         "civilian_call": "市民通報",
-        "emergency_call": "新着911通報"
+        "emergency_call": "新着911通報",
+        "fine": "近くのプレイヤーに罰金を科す（警察専用）"
     },
     "progressbar": {
         "blood_clear": "血痕を除去中...",

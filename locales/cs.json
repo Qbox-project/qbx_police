@@ -27,7 +27,13 @@
         "have_evidence_bag": "Musíte mít prázdný pytel na důkazy u sebe",
         "no_driver_license": "Žádný řidičský průkaz",
         "not_cuffed_dead": "Civilista není spoután nebo mrtvý",
-        "no_rob": "Tato osoba není spoutaná, mrtvá nebo nemá ruce nahoru"
+        "no_rob": "Tato osoba není spoutaná, mrtvá nebo nemá ruce nahoru",
+        "in_vehicle": "Ve vozidle to nemůžete udělat",
+        "target_too_far": "Cíl je příliš daleko",
+        "player_not_found": "Hráč nenalezen",
+        "insufficient_funds": "Hráč nemá dostatek peněz",
+        "invalid_fine": "Neplatné údaje o pokutě",
+        "fine_payment_failed": "Platba pokuty selhala, občanovi byly peníze vráceny"
     },
     "success": {
         "uncuffed": "Byli jste odspoutáni",
@@ -43,7 +49,10 @@
         "put_anklet_on": "Připnuli jste náramek na kotníku osobě %s %s",
         "vehicle_flagged": "Vozidlo %s bylo označeno pro %s",
         "impound_vehicle_removed": "Vozidlo vyjato ze zabavení!",
-        "impounded": "Vozidlo bylo zabaveno"
+        "impounded": "Vozidlo bylo zabaveno",
+        "escapedcuff": "Vyvlékli jste se z pout!",
+        "fine_issued": "Dostali jste pokutu $%d za: %s od policisty %s (%s)",
+        "fine_sent": "Udělili jste pokutu osobě %s ve výši $%d"
     },
     "info": {
         "mr": "Pan",
@@ -120,7 +129,14 @@
         "officer_down": "Policista %s | %s Poraněn",
         "plate_triggered": "Vozidlo s registrační značkou %s bylo označeno na ulici %s radarovým systémem #%s",
         "plate_triggered_blip": "Vozidlo označeno radarovým systémem #%s",
-        "camera_id":  " - ID kamery: "
+        "camera_id":  " - ID kamery: ",
+        "fine_title": "Udělit pokutu",
+        "law_violated": "Porušený zákon/přestupek",
+        "law_placeholder": "např. rychlá jízda, jízda na červenou",
+        "fine_amount": "Výše pokuty ($)",
+        "officer_notes": "Poznámky policisty (nepovinné)",
+        "notes_placeholder": "Další podrobnosti o přestupku...",
+        "select_citizen": "Vyberte občana"
     },
     "evidence": {
         "red_hands": "Červené ruce",
@@ -181,7 +197,8 @@
         "police_report": "Policijská zpráva",
         "message_sent": "Zpráva k odeslání",
         "civilian_call": "Hovor od civilisty",
-        "emergency_call": "Nový hovor na linku 911"
+        "emergency_call": "Nový hovor na linku 911",
+        "fine": "Udělit pokutu hráči v blízkosti (Pouze pro policii)"
     },
     "progressbar": {
         "blood_clear": "Čištění krve...",
