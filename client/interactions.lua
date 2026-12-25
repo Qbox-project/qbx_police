@@ -15,9 +15,10 @@ exports('IsHandcuffed', function()
     return QBX.PlayerData.metadata.ishandcuffed
 end)
 
-local function isTargetDead(playerId)
-    return lib.callback.await('police:server:isPlayerDead', false, playerId)
-end
+lib.callback.register('qbx_police:client:areHandsUp', function()
+    return IsEntityPlayingAnim(cache.ped, 'missminuteman_1ig_2', 'handsup_base', 3)
+        or IsEntityPlayingAnim(cache.ped, 'mp_arresting', 'idle', 3)
+end)
 
 ---@param name 'Cuff' | 'Uncuff'
 local function playCuffSound(name)
@@ -170,10 +171,7 @@ RegisterNetEvent('police:client:RobPlayer', function()
     if not player or not playerPed then return end
     local playerId = GetPlayerServerId(player)
 
-    if not (IsEntityPlayingAnim(playerPed, 'missminuteman_1ig_2', 'handsup_base', 3)
-            or IsEntityPlayingAnim(playerPed, 'mp_arresting', 'idle', 3)
-            or isTargetDead(playerId))
-    then
+    if not lib.callback.await('qbx_police:server:startRobbery', false, playerId) then
         return exports.qbx_core:Notify(locale('error.no_rob'), 'error')
     end
 

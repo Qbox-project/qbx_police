@@ -17,6 +17,8 @@ local cuffChanges = {}
 local carriers = {}
 ---@type table<number, number> players who last escorted somebody by the player they escorted
 local escorters = {}
+---@type table<number, { target: number, endsAt: number }> robberies in progress by the robber
+local robberies = {}
 Plates = {}
 IsUsingXTPrison = GetResourceState('xt-prison'):find('start')
 
@@ -459,6 +461,7 @@ end)
 AddEventHandler('playerDropped', function()
     endCarry(source)
     endEscort(source)
+    robberies[source] = nil
     selfReleaseUntil[source] = nil
     cuffLockedUntil[source] = nil
 end)
@@ -700,9 +703,37 @@ RegisterNetEvent('police:server:SeizeDriverLicense', function(targetSrc)
     exports.qbx_core:Notify(src, locale('success.revoke_license'), 'success')
 end)
 
+---@param src number
+---@param targetSrc any
+---@return boolean
+local function canRobPlayer(src, targetSrc)
+    if type(targetSrc) ~= 'number' or targetSrc == src or isTargetTooFar(src, targetSrc, 5.0) then return false end
+    local player = exports.qbx_core:GetPlayer(src)
+    local targetPlayer = exports.qbx_core:GetPlayer(targetSrc)
+    if not player or not targetPlayer then return false end
+
+    local metadata, targetMetadata = player.PlayerData.metadata, targetPlayer.PlayerData.metadata
+    if metadata.ishandcuffed or metadata.isdead or metadata.inlaststand then return false end
+    return targetMetadata.ishandcuffed or targetMetadata.isdead
+        or lib.callback.await('qbx_police:client:areHandsUp', targetSrc) == true
+end
+
+lib.callback.register('qbx_police:server:startRobbery', function(source, targetSrc)
+    local isAllowed = canRobPlayer(source, targetSrc)
+    robberies[source] = isAllowed and { target = targetSrc, endsAt = GetGameTimer() + 15000 } or nil
+    return isAllowed
+end)
+
 RegisterNetEvent('police:server:RobPlayer', function(targetSrc)
     local src = source
-    if isTargetTooFar(src, targetSrc) then return end
+    if type(targetSrc) ~= 'number' or isTargetTooFar(src, targetSrc) then return end
+
+    local robbery = robberies[src]
+    robberies[src] = nil
+    local isStarted = robbery and robbery.target == targetSrc and robbery.endsAt > GetGameTimer()
+    if not isStarted and not canRobPlayer(src, targetSrc) then
+        return exports.qbx_core:Notify(src, locale('error.no_rob'), 'error')
+    end
 
     local player = exports.qbx_core:GetPlayer(src)
     if not player then return end
