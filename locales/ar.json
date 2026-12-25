@@ -76,7 +76,7 @@
         "cash_found": "$%s وجدت",
         "sent_jail_for": "شهر %s تم ارسالك لسجن لمدة",
         "fine_received": "$%s لقد تلقيت غرامة قدرها",
-        "blip_text": "ﻍﻼﺑ",
+        "blip_text": "ﻍﻼﺑ - %s",
         "jail_time_input": "ﻦﺠﺴﻟﺍ ﺖﻗﻭ",
         "submit": "تأكيد",
         "time_months": "عدد الاشهر",

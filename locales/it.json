@@ -108,7 +108,7 @@
         "trash": "Cestino",
         "trash_enter": "[~g~E~s~] Cestino",
         "stash_enter": "[~g~E~s~] Entra Armadietto",
-        "target_location": "La posizione di ${firstname} ${lastname} è marcata sulla mappa",
+        "target_location": "La posizione di %s %s è marcata sulla mappa",
         "anklet_location": "Posizione cavigliera",
         "new_call": "Nuova chiamata"
     },
