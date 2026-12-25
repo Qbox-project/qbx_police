@@ -128,6 +128,7 @@
         "target_location": "Placeringen af %s %s er markeret på dit kort",
         "anklet_location": "Ankelsporingens placering",
         "new_call": "Nyt opkald",
+        "police_notified": "Politiet er allerede underrettet",
         "officer_down": "Betjent %s | %s nede",
         "plate_triggered": "Et køretøj med nummerplade %s blev markeret på %s af radar #%s",
         "plate_triggered_blip": "Køretøj markeret af radar #%s",

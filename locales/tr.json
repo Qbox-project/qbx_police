@@ -128,6 +128,7 @@
         "target_location": "%s %s konumu haritanıza işaretlendi",
         "anklet_location": "Bileklik konumu",
         "new_call": "Yeni Çağrı",
+        "police_notified": "Polis zaten bilgilendirildi",
         "officer_down": "Memur %s | %s Yaralı",
         "plate_triggered": "%s plakalı bir araç, %s üzerinde radar #%s tarafından işaretlendi",
         "plate_triggered_blip": "Radar #%s tarafından araç işaretlendi",

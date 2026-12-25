@@ -125,6 +125,7 @@
         "target_location": "Sijainti %s %s on nyt kartassasi",
         "anklet_location": "Nilkkapannan sijainti",
         "new_call": "Uusi Soitto",
+        "police_notified": "Poliisille on jo ilmoitettu",
         "officer_down": "Virkamies %s | %s Kuoli",
         "camera_id_help": "Kameran tunnus",
         "searched_success": "Tarkastit tämän henkilön",

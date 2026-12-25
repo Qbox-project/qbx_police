@@ -125,6 +125,7 @@
         "target_location": "Locatia pentru %s %s este marcata pe GPS.",
         "anklet_location": "Pozitionarea trackerului",
         "new_call": "Apel nou",
+        "police_notified": "Politia a fost deja anuntata",
         "officer_down": "Colegul nostru %s | %s a fost ranit!",
         "camera_id_help": "ID-ul camerei video",
         "searched_success": "Ai terminat perchezitia acestei persoane",

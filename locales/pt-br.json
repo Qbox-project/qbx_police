@@ -128,6 +128,7 @@
         "target_location": "A localização de %s %s está marcada no seu mapa",
         "anklet_location": "Localização do rastreador",
         "new_call": "Nova Chamada",
+        "police_notified": "A polícia já foi notificada",
         "officer_down": "Oficial %s | %s Abaixo",
         "plate_triggered": "Um veículo com a placa %s foi sinalizado em %s pelo radar #%s",
         "plate_triggered_blip": "Veículo sinalizado pelo radar #%s",

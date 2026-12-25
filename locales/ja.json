@@ -128,6 +128,7 @@
         "target_location": "%s %s の位置がマップに表示されています",
         "anklet_location": "アンクレットの位置",
         "new_call": "新着通報",
+        "police_notified": "警察にはすでに通報済みです",
         "officer_down": "警官 %s | %s が倒れました",
         "plate_triggered": "ナンバー %s の車両が %s のレーダー #%s によってフラグが立てられました",
         "plate_triggered_blip": "レーダー #%s によってフラグが立てられた車両",

@@ -125,6 +125,7 @@
         "target_location": "La position de %s %s à été marqué sur votre carte.",
         "anklet_location": "Position du bracelet",
         "new_call": "Nouvel appel",
+        "police_notified": "La police a déjà été prévenue",
         "officer_down": "Officier %s | %s Au sol",
         "camera_id_help": "ID de la caméra",
         "searched_success": "Vous avez fini de fouiller cette personne",

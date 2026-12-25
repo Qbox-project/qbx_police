@@ -128,6 +128,7 @@
         "target_location": "Platsen för %s %s är markerad på din karta",
         "anklet_location": "Fotbojans plats",
         "new_call": "Nytt larm",
+        "police_notified": "Polisen har redan meddelats",
         "officer_down": "Polis %s | %s är skadad",
         "plate_triggered": "Ett fordon med registreringsnummer %s flaggades på %s av radar #%s",
         "plate_triggered_blip": "Fordon flaggat av radar #%s",
